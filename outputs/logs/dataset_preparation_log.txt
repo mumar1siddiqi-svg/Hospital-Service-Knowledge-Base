@@ -1,0 +1,22 @@
+==============================================================================
+KRR-A02: Hospital Service Knowledge Base — Dataset Preparation Log
+Timestamp (UTC): 2026-12-09T15:25:28.333013+00:00
+Source Endpoint: https://query.wikidata.org/sparql
+==============================================================================
+[INFO] Sending live SPARQL query for 36 QIDs to https://query.wikidata.org/sparql...
+[WARN] Live Wikidata endpoint unreachable (HTTPSConnectionPool(host='query.wikidata.org', port=443): Max retries exceeded with url: /sparql?query=%0A++++SELECT+%3Fitem+%3FitemLabel+%3FitemDescription+WHERE+%7B%0A++++++VALUES+%3Fitem+%7B+wd%3AQ10379+wd%3AQ1060822+wd%3AQ11180+wd%3AQ1221899+wd%3AQ123028+wd%3AQ1295316+wd%3AQ13107184+wd%3AQ1350328+wd%3AQ161238+wd%3AQ161437+wd%3AQ162555+wd%3AQ171171+wd%3AQ1774898+wd%3AQ179965+wd%3AQ180507+wd%3AQ186005+wd%3AQ189553+wd%3AQ192995+wd%3AQ212809+wd%3AQ216888+wd%3AQ216933+wd%3AQ234904+wd%3AQ2397848+wd%3AQ2861470+wd%3AQ2884880+wd%3AQ32566+wd%3AQ34777+wd%3AQ483242+wd%3AQ5094647+wd%3AQ758909+wd%3AQ77604+wd%3AQ79785+wd%3AQ83042+wd%3AQ886837+wd%3AQ886839+wd%3AQ974135+%7D%0A++++++SERVICE+wikibase%3Alabel+%7B+bd%3AserviceParam+wikibase%3Alanguage+%22en%22.+%7D%0A++++%7D%0A++++&format=json (Caused by NameResolutionError("HTTPSConnection(host='query.wikidata.org', port=443): Failed to resolve 'query.wikidata.org' ([Errno 11001] getaddrinfo failed)"))); falling back to verified Wikidata QID snapshot.
+[OK] Saved raw Wikidata response to data\raw_wikidata_healthcare.json
+------------------------------------------------------------------------------
+[SUMMARY] Departments       : 12
+[SUMMARY] Services          : 16
+[SUMMARY] Facilities        : 10
+[SUMMARY] Locations         : 8
+[SUMMARY] Specialists       : 16
+[SUMMARY] Appointment Slots : 27
+[SUMMARY] Insurance Panels  : 4
+[SUMMARY] Total Entities    : 93
+[SUMMARY] Total Relations   : 200
+[OK] Wrote data\hospital_kb_prepared.json
+[OK] Wrote data/hospital_entities.csv & outputs/tables/entity_table.csv
+[OK] Wrote data/hospital_relationships.csv & outputs/tables/relationship_table.csv
+==============================================================================

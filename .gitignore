@@ -1,0 +1,18 @@
+# Python & Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# PyInstaller build intermediates (final .exe is kept at repo root)
+build/
+dist/
+
+# Runtime local booking state & OS/Office temp files
+data/bookings.json
+~$*.docx
+~$*.pptx
+*.tmp
+.DS_Store
+Thumbs.db

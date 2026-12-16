@@ -1,0 +1,1407 @@
+{
+  "metadata": {
+    "project_code": "KRR-A02",
+    "project_title": "Hospital Service Knowledge Base",
+    "wikidata_endpoint": "https://query.wikidata.org/sparql",
+    "live_wikidata_fetch": false,
+    "generated_at_utc": "2026-12-09T15:25:28.353116+00:00",
+    "counts": {
+      "departments": 12,
+      "services": 16,
+      "facilities": 10,
+      "locations": 8,
+      "specialists": 16,
+      "appointment_slots": 27,
+      "insurance_panels": 4,
+      "total_entities": 93,
+      "total_relationships": 200
+    }
+  },
+  "departments": [
+    {
+      "id": "DEPT_CARDIOLOGY",
+      "name": "Cardiology",
+      "wikidata_label": "Cardiology",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q10379",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q10379",
+      "description": "branch of medicine dealing with disorders of the heart and blood vessels",
+      "location_id": "LOC_BLOCK_B_F2",
+      "block": "Block B",
+      "floor": "Floor 2",
+      "room_range": "B-201 to B-210",
+      "open_24_7": false,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "2201",
+      "age_groups": [
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_PEDIATRICS",
+      "name": "Pediatrics",
+      "wikidata_label": "Pediatrics",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q123028",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q123028",
+      "description": "branch of medicine that involves the medical care of infants, children, and adolescents",
+      "location_id": "LOC_BLOCK_B_F2",
+      "block": "Block B",
+      "floor": "Floor 2",
+      "room_range": "B-211 to B-220",
+      "open_24_7": false,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "2211",
+      "age_groups": [
+        "Infant",
+        "Child",
+        "Adolescent"
+      ]
+    },
+    {
+      "id": "DEPT_ORTHOPEDICS",
+      "name": "Orthopedics",
+      "wikidata_label": "Orthopedics",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q216888",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q216888",
+      "description": "branch of surgery concerned with conditions involving the musculoskeletal system",
+      "location_id": "LOC_BLOCK_B_F1",
+      "block": "Block B",
+      "floor": "Floor 1",
+      "room_range": "B-101 to B-108",
+      "open_24_7": false,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "2101",
+      "age_groups": [
+        "Child",
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_NEUROLOGY",
+      "name": "Neurology",
+      "wikidata_label": "Neurology",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q83042",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q83042",
+      "description": "medical specialty dealing with disorders of the nervous system",
+      "location_id": "LOC_BLOCK_B_F3",
+      "block": "Block B",
+      "floor": "Floor 3",
+      "room_range": "B-301 to B-308",
+      "open_24_7": false,
+      "referral_required": true,
+      "accepts_walkin": false,
+      "wheelchair_accessible": true,
+      "extension": "2301",
+      "age_groups": [
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_ONCOLOGY",
+      "name": "Oncology",
+      "wikidata_label": "Oncology",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q162555",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q162555",
+      "description": "branch of medicine that deals with the prevention, diagnosis, and treatment of cancer",
+      "location_id": "LOC_BLOCK_B_F3",
+      "block": "Block B",
+      "floor": "Floor 3",
+      "room_range": "B-309 to B-318",
+      "open_24_7": false,
+      "referral_required": true,
+      "accepts_walkin": false,
+      "wheelchair_accessible": true,
+      "extension": "2309",
+      "age_groups": [
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_RADIOLOGY",
+      "name": "Radiology",
+      "wikidata_label": "Radiology",
+      "entity_type": "Department",
+      "class_frame": "DiagnosticDepartment",
+      "wikidata_qid": "Q77604",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q77604",
+      "description": "medical specialty that uses medical imaging to diagnose and treat diseases",
+      "location_id": "LOC_BLOCK_C_G",
+      "block": "Block C",
+      "floor": "Ground Floor",
+      "room_range": "C-010 to C-024",
+      "open_24_7": true,
+      "referral_required": true,
+      "accepts_walkin": false,
+      "wheelchair_accessible": true,
+      "extension": "3010",
+      "age_groups": [
+        "Infant",
+        "Child",
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_EMERGENCY",
+      "name": "Emergency Medicine",
+      "wikidata_label": "Emergency Medicine",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q2861470",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q2861470",
+      "description": "medical specialty concerned with care for illnesses or injuries requiring immediate attention",
+      "location_id": "LOC_BLOCK_A_G",
+      "block": "Block A",
+      "floor": "Ground Floor",
+      "room_range": "A-001 to A-015 (Entrance E1)",
+      "open_24_7": true,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "1111",
+      "age_groups": [
+        "Infant",
+        "Child",
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_DERMATOLOGY",
+      "name": "Dermatology",
+      "wikidata_label": "Dermatology",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q171171",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q171171",
+      "description": "branch of medicine dealing with the skin, nails, hair, and its diseases",
+      "location_id": "LOC_BLOCK_B_F1",
+      "block": "Block B",
+      "floor": "Floor 1",
+      "room_range": "B-109 to B-114",
+      "open_24_7": false,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "2109",
+      "age_groups": [
+        "Child",
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_OPHTHALMOLOGY",
+      "name": "Ophthalmology",
+      "wikidata_label": "Ophthalmology",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q161437",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q161437",
+      "description": "branch of medicine and surgery that deals with the diagnosis and treatment of eye disorders",
+      "location_id": "LOC_BLOCK_B_F1",
+      "block": "Block B",
+      "floor": "Floor 1",
+      "room_range": "B-115 to B-120",
+      "open_24_7": false,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "2115",
+      "age_groups": [
+        "Child",
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_ENT",
+      "name": "Otorhinolaryngology (ENT)",
+      "wikidata_label": "Otorhinolaryngology (ENT)",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q189553",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q189553",
+      "description": "surgical subspecialty dealing with conditions of the ear, nose, and throat",
+      "location_id": "LOC_BLOCK_B_F2",
+      "block": "Block B",
+      "floor": "Floor 2",
+      "room_range": "B-221 to B-226",
+      "open_24_7": false,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "2221",
+      "age_groups": [
+        "Child",
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_INTERNAL_MED",
+      "name": "Internal Medicine",
+      "wikidata_label": "Internal Medicine",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q11180",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q11180",
+      "description": "medical specialty dealing with the prevention, diagnosis, and treatment of adult diseases",
+      "location_id": "LOC_BLOCK_B_F1",
+      "block": "Block B",
+      "floor": "Floor 1",
+      "room_range": "B-121 to B-132",
+      "open_24_7": false,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "2121",
+      "age_groups": [
+        "Adult",
+        "Senior"
+      ]
+    },
+    {
+      "id": "DEPT_OBGYN",
+      "name": "Obstetrics and Gynaecology",
+      "wikidata_label": "Obstetrics and Gynaecology",
+      "entity_type": "Department",
+      "class_frame": "ClinicalDepartment",
+      "wikidata_qid": "Q1221899",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q1221899",
+      "description": "medical specialty encompassing pregnancy, childbirth, and female reproductive health",
+      "location_id": "LOC_BLOCK_C_F3",
+      "block": "Block C",
+      "floor": "Floor 3",
+      "room_range": "C-301 to C-315",
+      "open_24_7": true,
+      "referral_required": false,
+      "accepts_walkin": true,
+      "wheelchair_accessible": true,
+      "extension": "3301",
+      "age_groups": [
+        "Adult"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "SVC_ECG",
+      "name": "Electrocardiography (ECG)",
+      "wikidata_label": "Electrocardiography (ECG)",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q79785",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q79785",
+      "description": "process of recording the electrical activity of the heart over a period of time",
+      "department_id": "DEPT_CARDIOLOGY",
+      "facility_id": "FAC_OPD_CLINIC",
+      "duration_min": 20,
+      "prep_instructions": "Wear a loose two-piece shirt; avoid skin lotions before chest electrode placement."
+    },
+    {
+      "id": "SVC_ECHO",
+      "name": "Echocardiography",
+      "wikidata_label": "Echocardiography",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q216933",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q216933",
+      "description": "sonogram of the heart using standard ultrasound techniques",
+      "department_id": "DEPT_CARDIOLOGY",
+      "facility_id": "FAC_OPD_CLINIC",
+      "duration_min": 40,
+      "prep_instructions": "Bring prior cardiac reports if available; no fasting required for standard transthoracic echo."
+    },
+    {
+      "id": "SVC_MRI",
+      "name": "Magnetic Resonance Imaging (MRI)",
+      "wikidata_label": "Magnetic Resonance Imaging (MRI)",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q161238",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q161238",
+      "description": "medical imaging technique using strong magnetic fields and radio waves",
+      "department_id": "DEPT_RADIOLOGY",
+      "facility_id": "FAC_IMAGING_SUITE",
+      "duration_min": 45,
+      "prep_instructions": "Remove all metallic jewelry/watches; complete metal-implant safety screening form at Radiology Desk."
+    },
+    {
+      "id": "SVC_CT_SCAN",
+      "name": "Computed Tomography (CT Scan)",
+      "wikidata_label": "Computed Tomography (CT Scan)",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q32566",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q32566",
+      "description": "medical imaging procedure utilizing computer-processed X-ray measurements",
+      "department_id": "DEPT_RADIOLOGY",
+      "facility_id": "FAC_IMAGING_SUITE",
+      "duration_min": 30,
+      "prep_instructions": "Bring clinician requisition slip; confirm contrast-fasting requirement (4 hours) with Radiology Desk."
+    },
+    {
+      "id": "SVC_ULTRASOUND",
+      "name": "Medical Ultrasonography (Ultrasound)",
+      "wikidata_label": "Medical Ultrasonography (Ultrasound)",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q234904",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q234904",
+      "description": "diagnostic imaging technique based on the application of ultrasound",
+      "department_id": "DEPT_RADIOLOGY",
+      "facility_id": "FAC_IMAGING_SUITE",
+      "duration_min": 25,
+      "prep_instructions": "Check reception desk for abdominal fasting or full-bladder preparation depending on scan type."
+    },
+    {
+      "id": "SVC_XRAY",
+      "name": "X-ray Radiography",
+      "wikidata_label": "X-ray Radiography",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q34777",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q34777",
+      "description": "imaging technique using X-rays to view the internal form of an object or body",
+      "department_id": "DEPT_RADIOLOGY",
+      "facility_id": "FAC_IMAGING_SUITE",
+      "duration_min": 15,
+      "prep_instructions": "Bring clinician order slip and inform technologist of any pregnancy prior to imaging."
+    },
+    {
+      "id": "SVC_VACCINATION",
+      "name": "Pediatric Vaccination & Immunization",
+      "wikidata_label": "Pediatric Vaccination & Immunization",
+      "entity_type": "HealthcareService",
+      "class_frame": "TherapeuticService",
+      "wikidata_qid": "Q192995",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q192995",
+      "description": "administration of antigenic material to stimulate an individual's immune system",
+      "department_id": "DEPT_PEDIATRICS",
+      "facility_id": "FAC_OPD_CLINIC",
+      "duration_min": 20,
+      "prep_instructions": "Bring child's official immunization booklet and guardian photo ID."
+    },
+    {
+      "id": "SVC_PHYSIOTHERAPY",
+      "name": "Physiotherapy & Rehabilitation",
+      "wikidata_label": "Physiotherapy & Rehabilitation",
+      "entity_type": "HealthcareService",
+      "class_frame": "TherapeuticService",
+      "wikidata_qid": "Q186005",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q186005",
+      "description": "physical medicine and rehabilitation specialty improving mobility and function",
+      "department_id": "DEPT_ORTHOPEDICS",
+      "facility_id": "FAC_REHAB_CENTER",
+      "duration_min": 45,
+      "prep_instructions": "Wear comfortable athletic clothing and closed-toe shoes; bring orthopedic notes."
+    },
+    {
+      "id": "SVC_EEG",
+      "name": "Electroencephalography (EEG)",
+      "wikidata_label": "Electroencephalography (EEG)",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q179965",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q179965",
+      "description": "electrophysiological monitoring method to record electrical activity of the brain",
+      "department_id": "DEPT_NEUROLOGY",
+      "facility_id": "FAC_OPD_CLINIC",
+      "duration_min": 60,
+      "prep_instructions": "Wash hair the night before; avoid hair oils, gels, or sprays prior to scalp sensor placement."
+    },
+    {
+      "id": "SVC_CHEMOTHERAPY",
+      "name": "Oncology Infusion & Chemotherapy Daycare",
+      "wikidata_label": "Oncology Infusion & Chemotherapy Daycare",
+      "entity_type": "HealthcareService",
+      "class_frame": "TherapeuticService",
+      "wikidata_qid": "Q974135",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q974135",
+      "description": "scheduled oncology infusion administration supervised by oncology specialists",
+      "department_id": "DEPT_ONCOLOGY",
+      "facility_id": "FAC_OPD_CLINIC",
+      "duration_min": 120,
+      "prep_instructions": "Bring oncology scheduling slip, recent blood count printout, and companion contact info."
+    },
+    {
+      "id": "SVC_RADIOTHERAPY",
+      "name": "Radiation Therapy Scheduling",
+      "wikidata_label": "Radiation Therapy Scheduling",
+      "entity_type": "HealthcareService",
+      "class_frame": "TherapeuticService",
+      "wikidata_qid": "Q180507",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q180507",
+      "description": "therapy using ionizing radiation as part of oncology care",
+      "department_id": "DEPT_ONCOLOGY",
+      "facility_id": "FAC_IMAGING_SUITE",
+      "duration_min": 40,
+      "prep_instructions": "Check in at Oncology Radiation Bunker Desk (Block C, Basement B1) 20 minutes early."
+    },
+    {
+      "id": "SVC_BLOOD_TEST",
+      "name": "Clinical Blood Panel & Hematology Lab",
+      "wikidata_label": "Clinical Blood Panel & Hematology Lab",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q886837",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q886837",
+      "description": "laboratory analysis performed on a blood sample",
+      "department_id": "DEPT_INTERNAL_MED",
+      "facility_id": "FAC_CENTRAL_LAB",
+      "duration_min": 15,
+      "prep_instructions": "Verify with lab reception whether your requisition requires 8–12 hours fasting."
+    },
+    {
+      "id": "SVC_ENDOSCOPY",
+      "name": "Diagnostic Endoscopy Scheduling",
+      "wikidata_label": "Diagnostic Endoscopy Scheduling",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q212809",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q212809",
+      "description": "medical procedure looking inside the body using an endoscope",
+      "department_id": "DEPT_INTERNAL_MED",
+      "facility_id": "FAC_OPERATING_THEATER",
+      "duration_min": 60,
+      "prep_instructions": "Strict pre-procedure fasting instructions are provided on your endoscopy scheduling packet; arrange an adult escort."
+    },
+    {
+      "id": "SVC_EYE_EXAM",
+      "name": "Comprehensive Eye & Vision Examination",
+      "wikidata_label": "Comprehensive Eye & Vision Examination",
+      "entity_type": "HealthcareService",
+      "class_frame": "ConsultationService",
+      "wikidata_qid": "Q2397848",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q2397848",
+      "description": "series of tests assessing vision and ability to focus on and discern objects",
+      "department_id": "DEPT_OPHTHALMOLOGY",
+      "facility_id": "FAC_OPD_CLINIC",
+      "duration_min": 30,
+      "prep_instructions": "Bring current prescription glasses or contact lens box; sunglasses advised if pupil dilation is scheduled."
+    },
+    {
+      "id": "SVC_AUDIOMETRY",
+      "name": "Audiometry & Hearing Evaluation",
+      "wikidata_label": "Audiometry & Hearing Evaluation",
+      "entity_type": "HealthcareService",
+      "class_frame": "DiagnosticProcedure",
+      "wikidata_qid": "Q758909",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q758909",
+      "description": "testing of hearing acuity for variations in sound intensity and pitch",
+      "department_id": "DEPT_ENT",
+      "facility_id": "FAC_OPD_CLINIC",
+      "duration_min": 30,
+      "prep_instructions": "Avoid loud noise exposure for 12 hours prior to sound-booth audiometry check."
+    },
+    {
+      "id": "SVC_PRENATAL_CHECK",
+      "name": "Prenatal & Maternity Clinic Consultation",
+      "wikidata_label": "Prenatal & Maternity Clinic Consultation",
+      "entity_type": "HealthcareService",
+      "class_frame": "ConsultationService",
+      "wikidata_qid": "Q1221899",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q1221899",
+      "description": "routine maternity clinic registration and scheduled prenatal checkups",
+      "department_id": "DEPT_OBGYN",
+      "facility_id": "FAC_OPD_CLINIC",
+      "duration_min": 30,
+      "prep_instructions": "Bring maternity registration folder and previous ultrasound printouts."
+    }
+  ],
+  "facilities": [
+    {
+      "id": "FAC_EMERGENCY_BAY",
+      "name": "Emergency Triage & Trauma Bay",
+      "wikidata_label": "Emergency Triage & Trauma Bay",
+      "entity_type": "HospitalFacility",
+      "class_frame": "CriticalCareUnit",
+      "wikidata_qid": "Q1295316",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q1295316",
+      "description": "medical treatment facility specializing in acute care without prior appointment",
+      "location_id": "LOC_BLOCK_A_G",
+      "room": "A-001 (Entrance E1)",
+      "open_24_7": true,
+      "wheelchair_accessible": true,
+      "visiting_hours": "1 companion allowed at triage; subject to clinical clearance",
+      "max_visitors_per_bed": 1
+    },
+    {
+      "id": "FAC_ICU",
+      "name": "Intensive Care Unit (ICU)",
+      "wikidata_label": "Intensive Care Unit (ICU)",
+      "entity_type": "HospitalFacility",
+      "class_frame": "CriticalCareUnit",
+      "wikidata_qid": "Q5094647",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q5094647",
+      "description": "special hospital department providing intensive care medicine",
+      "location_id": "LOC_BLOCK_A_G",
+      "room": "A-101 (Block A, Level 1)",
+      "open_24_7": true,
+      "wheelchair_accessible": true,
+      "visiting_hours": "11:00–13:00 and 17:00–19:00 daily",
+      "max_visitors_per_bed": 2
+    },
+    {
+      "id": "FAC_NICU",
+      "name": "Neonatal Intensive Care Unit (NICU)",
+      "wikidata_label": "Neonatal Intensive Care Unit (NICU)",
+      "entity_type": "HospitalFacility",
+      "class_frame": "CriticalCareUnit",
+      "wikidata_qid": "Q2884880",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q2884880",
+      "description": "intensive care unit specializing in the care of ill or premature newborn infants",
+      "location_id": "LOC_BLOCK_C_F3",
+      "room": "C-320 (Block C, Floor 3)",
+      "open_24_7": true,
+      "wheelchair_accessible": true,
+      "visiting_hours": "Parents 24/7 with NICU Wristband; Grandparents 16:00–18:00",
+      "max_visitors_per_bed": 2
+    },
+    {
+      "id": "FAC_OPERATING_THEATER",
+      "name": "Surgical Operating Theater Complex",
+      "wikidata_label": "Surgical Operating Theater Complex",
+      "entity_type": "HospitalFacility",
+      "class_frame": "CriticalCareUnit",
+      "wikidata_qid": "Q1060822",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q1060822",
+      "description": "facility within a hospital where surgical operations are carried out",
+      "location_id": "LOC_BLOCK_C_F3",
+      "room": "C-201 (Block C, Floor 2)",
+      "open_24_7": true,
+      "wheelchair_accessible": true,
+      "visiting_hours": "Restricted sterile zone; family waiting lounge at Room C-205",
+      "max_visitors_per_bed": 0
+    },
+    {
+      "id": "FAC_PHARMACY_247",
+      "name": "24/7 Hospital Pharmacy",
+      "wikidata_label": "24/7 Hospital Pharmacy",
+      "entity_type": "HospitalFacility",
+      "class_frame": "SupportFacility",
+      "wikidata_qid": "Q13107184",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q13107184",
+      "description": "hospital pharmacy dispensing prescribed medications to inpatients and outpatients",
+      "location_id": "LOC_BLOCK_A_G",
+      "room": "A-018 (Adjacent to Main Lobby)",
+      "open_24_7": true,
+      "wheelchair_accessible": true,
+      "visiting_hours": "Open 24/7",
+      "max_visitors_per_bed": 0
+    },
+    {
+      "id": "FAC_CENTRAL_LAB",
+      "name": "Central Medical Laboratory",
+      "wikidata_label": "Central Medical Laboratory",
+      "entity_type": "HospitalFacility",
+      "class_frame": "ImagingAndLabFacility",
+      "wikidata_qid": "Q483242",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q483242",
+      "description": "laboratory where clinical pathology tests are carried out on clinical specimens",
+      "location_id": "LOC_BLOCK_C_G",
+      "room": "C-002 (Block C, Ground Floor)",
+      "open_24_7": true,
+      "wheelchair_accessible": true,
+      "visiting_hours": "Sample Collection 07:00–22:00; Emergency Lab 24/7",
+      "max_visitors_per_bed": 0
+    },
+    {
+      "id": "FAC_IMAGING_SUITE",
+      "name": "Diagnostic Imaging Suite (MRI/CT/X-Ray)",
+      "wikidata_label": "Diagnostic Imaging Suite (MRI/CT/X-Ray)",
+      "entity_type": "HospitalFacility",
+      "class_frame": "ImagingAndLabFacility",
+      "wikidata_qid": "Q77604",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q77604",
+      "description": "hospital radiology imaging suite housing MRI, CT, ultrasound, and X-ray units",
+      "location_id": "LOC_BLOCK_C_G",
+      "room": "C-010 (Block C, Ground Floor)",
+      "open_24_7": true,
+      "wheelchair_accessible": true,
+      "visiting_hours": "Scheduled Scans 08:00–20:00; Emergency CT/X-Ray 24/7",
+      "max_visitors_per_bed": 0
+    },
+    {
+      "id": "FAC_OPD_CLINIC",
+      "name": "Outpatient Consultation Wing (OPD)",
+      "wikidata_label": "Outpatient Consultation Wing (OPD)",
+      "entity_type": "HospitalFacility",
+      "class_frame": "SupportFacility",
+      "wikidata_qid": "Q1774898",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q1774898",
+      "description": "part of a hospital designed for the treatment of outpatients",
+      "location_id": "LOC_BLOCK_B_F1",
+      "room": "Block B, Floors 1–3",
+      "open_24_7": false,
+      "wheelchair_accessible": true,
+      "visiting_hours": "Monday–Saturday 08:00–17:00",
+      "max_visitors_per_bed": 0
+    },
+    {
+      "id": "FAC_REHAB_CENTER",
+      "name": "Physiotherapy & Rehabilitation Center",
+      "wikidata_label": "Physiotherapy & Rehabilitation Center",
+      "entity_type": "HospitalFacility",
+      "class_frame": "SupportFacility",
+      "wikidata_qid": "Q1350328",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q1350328",
+      "description": "facility dedicated to physical rehabilitation and mobility restoration",
+      "location_id": "LOC_BLOCK_D_G",
+      "room": "D-001 (Block D, Ground Floor)",
+      "open_24_7": false,
+      "wheelchair_accessible": true,
+      "visiting_hours": "Monday–Saturday 08:00–18:00",
+      "max_visitors_per_bed": 0
+    },
+    {
+      "id": "FAC_BLOOD_BANK",
+      "name": "Hospital Blood Bank & Donor Center",
+      "wikidata_label": "Hospital Blood Bank & Donor Center",
+      "entity_type": "HospitalFacility",
+      "class_frame": "SupportFacility",
+      "wikidata_qid": "Q886839",
+      "wikidata_uri": "http://www.wikidata.org/entity/Q886839",
+      "description": "center where blood gathered from donations is stored and preserved for medical use",
+      "location_id": "LOC_BLOCK_C_G",
+      "room": "C-004 (Block C, Ground Floor)",
+      "open_24_7": true,
+      "wheelchair_accessible": true,
+      "visiting_hours": "Cross-Match 24/7; Voluntary Donors 08:00–20:00",
+      "max_visitors_per_bed": 0
+    }
+  ],
+  "locations": [
+    {
+      "id": "LOC_MAIN_LOBBY",
+      "label": "Main Information Desk & Lobby",
+      "block": "Central",
+      "floor": "Ground Floor",
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "LOC_BLOCK_A_G",
+      "label": "Block A — Ground Floor (Emergency & Pharmacy)",
+      "block": "Block A",
+      "floor": "Ground Floor",
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "LOC_BLOCK_B_F1",
+      "label": "Block B — Floor 1 (Internal Med, Ortho, Derm, Eye)",
+      "block": "Block B",
+      "floor": "Floor 1",
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "LOC_BLOCK_B_F2",
+      "label": "Block B — Floor 2 (Cardiology, Pediatrics, ENT)",
+      "block": "Block B",
+      "floor": "Floor 2",
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "LOC_BLOCK_B_F3",
+      "label": "Block B — Floor 3 (Neurology & Oncology)",
+      "block": "Block B",
+      "floor": "Floor 3",
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "LOC_BLOCK_C_G",
+      "label": "Block C — Ground Floor (Radiology, Lab, Blood Bank)",
+      "block": "Block C",
+      "floor": "Ground Floor",
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "LOC_BLOCK_C_F3",
+      "label": "Block C — Floor 3 (OB-GYN & NICU Wing)",
+      "block": "Block C",
+      "floor": "Floor 3",
+      "wheelchair_accessible": true
+    },
+    {
+      "id": "LOC_BLOCK_D_G",
+      "label": "Block D — Ground Floor (Rehabilitation Center)",
+      "block": "Block D",
+      "floor": "Ground Floor",
+      "wheelchair_accessible": true
+    }
+  ],
+  "location_links": [
+    {
+      "source": "LOC_MAIN_LOBBY",
+      "relation": "ADJACENT_TO",
+      "target": "LOC_BLOCK_A_G",
+      "distance_m": 25.0
+    },
+    {
+      "source": "LOC_MAIN_LOBBY",
+      "relation": "ADJACENT_TO",
+      "target": "LOC_BLOCK_B_F1",
+      "distance_m": 35.0
+    },
+    {
+      "source": "LOC_MAIN_LOBBY",
+      "relation": "ADJACENT_TO",
+      "target": "LOC_BLOCK_C_G",
+      "distance_m": 40.0
+    },
+    {
+      "source": "LOC_MAIN_LOBBY",
+      "relation": "ADJACENT_TO",
+      "target": "LOC_BLOCK_D_G",
+      "distance_m": 55.0
+    },
+    {
+      "source": "LOC_BLOCK_B_F1",
+      "relation": "CONNECTED_BY_ELEVATOR",
+      "target": "LOC_BLOCK_B_F2",
+      "distance_m": 15.0
+    },
+    {
+      "source": "LOC_BLOCK_B_F2",
+      "relation": "CONNECTED_BY_ELEVATOR",
+      "target": "LOC_BLOCK_B_F3",
+      "distance_m": 15.0
+    },
+    {
+      "source": "LOC_BLOCK_C_G",
+      "relation": "CONNECTED_BY_ELEVATOR",
+      "target": "LOC_BLOCK_C_F3",
+      "distance_m": 20.0
+    },
+    {
+      "source": "LOC_BLOCK_A_G",
+      "relation": "ADJACENT_TO",
+      "target": "LOC_BLOCK_C_G",
+      "distance_m": 30.0
+    },
+    {
+      "source": "LOC_BLOCK_C_G",
+      "relation": "ADJACENT_TO",
+      "target": "LOC_BLOCK_D_G",
+      "distance_m": 35.0
+    }
+  ],
+  "specialists": [
+    {
+      "id": "SPEC_DR_FAROOQ",
+      "name": "Dr. Tariq Farooq",
+      "title": "Senior Consultant Cardiologist",
+      "department_id": "DEPT_CARDIOLOGY",
+      "services": [
+        "SVC_ECG",
+        "SVC_ECHO"
+      ],
+      "room": "B-202",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 18
+    },
+    {
+      "id": "SPEC_DR_SANA",
+      "name": "Dr. Sana Qureshi",
+      "title": "Interventional Cardiologist",
+      "department_id": "DEPT_CARDIOLOGY",
+      "services": [
+        "SVC_ECG",
+        "SVC_ECHO"
+      ],
+      "room": "B-205",
+      "languages": [
+        "English",
+        "Urdu",
+        "Arabic"
+      ],
+      "experience_years": 12
+    },
+    {
+      "id": "SPEC_DR_AMNA",
+      "name": "Dr. Amna Malik",
+      "title": "Consultant Pediatrician",
+      "department_id": "DEPT_PEDIATRICS",
+      "services": [
+        "SVC_VACCINATION"
+      ],
+      "room": "B-212",
+      "languages": [
+        "English",
+        "Urdu",
+        "Punjabi"
+      ],
+      "experience_years": 14
+    },
+    {
+      "id": "SPEC_DR_BILAL",
+      "name": "Dr. Bilal Siddiqui",
+      "title": "Pediatric Specialist",
+      "department_id": "DEPT_PEDIATRICS",
+      "services": [
+        "SVC_VACCINATION"
+      ],
+      "room": "B-215",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 9
+    },
+    {
+      "id": "SPEC_DR_KAMRAN",
+      "name": "Dr. Kamran Haider",
+      "title": "Consultant Orthopedic Surgeon",
+      "department_id": "DEPT_ORTHOPEDICS",
+      "services": [
+        "SVC_PHYSIOTHERAPY",
+        "SVC_XRAY"
+      ],
+      "room": "B-102",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 16
+    },
+    {
+      "id": "SPEC_DR_HINA",
+      "name": "Dr. Hina Nawaz",
+      "title": "Senior Neurologist",
+      "department_id": "DEPT_NEUROLOGY",
+      "services": [
+        "SVC_EEG",
+        "SVC_MRI"
+      ],
+      "room": "B-302",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 15
+    },
+    {
+      "id": "SPEC_DR_ZAFAR",
+      "name": "Dr. Zafar Iqbal",
+      "title": "Medical Oncologist",
+      "department_id": "DEPT_ONCOLOGY",
+      "services": [
+        "SVC_CHEMOTHERAPY",
+        "SVC_RADIOTHERAPY"
+      ],
+      "room": "B-310",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 19
+    },
+    {
+      "id": "SPEC_DR_NADIA",
+      "name": "Dr. Nadia Rehman",
+      "title": "Chief Radiologist",
+      "department_id": "DEPT_RADIOLOGY",
+      "services": [
+        "SVC_MRI",
+        "SVC_CT_SCAN",
+        "SVC_ULTRASOUND",
+        "SVC_XRAY"
+      ],
+      "room": "C-012",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 13
+    },
+    {
+      "id": "SPEC_DR_OMAR",
+      "name": "Dr. Omar Rasheed",
+      "title": "Emergency Medicine Lead",
+      "department_id": "DEPT_EMERGENCY",
+      "services": [
+        "SVC_ECG",
+        "SVC_XRAY"
+      ],
+      "room": "A-002",
+      "languages": [
+        "English",
+        "Urdu",
+        "Arabic"
+      ],
+      "experience_years": 11
+    },
+    {
+      "id": "SPEC_DR_MEHWISH",
+      "name": "Dr. Mehwish Tariq",
+      "title": "Consultant Dermatologist",
+      "department_id": "DEPT_DERMATOLOGY",
+      "services": [],
+      "room": "B-110",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 10
+    },
+    {
+      "id": "SPEC_DR_SALMAN",
+      "name": "Dr. Salman Ashraf",
+      "title": "Consultant Ophthalmologist",
+      "department_id": "DEPT_OPHTHALMOLOGY",
+      "services": [
+        "SVC_EYE_EXAM"
+      ],
+      "room": "B-116",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 14
+    },
+    {
+      "id": "SPEC_DR_FAISAL",
+      "name": "Dr. Faisal Mehmood",
+      "title": "ENT Specialist",
+      "department_id": "DEPT_ENT",
+      "services": [
+        "SVC_AUDIOMETRY"
+      ],
+      "room": "B-222",
+      "languages": [
+        "English",
+        "Urdu",
+        "Pashto"
+      ],
+      "experience_years": 12
+    },
+    {
+      "id": "SPEC_DR_IMRAN",
+      "name": "Dr. Imran Javed",
+      "title": "Consultant Internal Medicine",
+      "department_id": "DEPT_INTERNAL_MED",
+      "services": [
+        "SVC_BLOOD_TEST",
+        "SVC_ENDOSCOPY"
+      ],
+      "room": "B-122",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 17
+    },
+    {
+      "id": "SPEC_DR_AYESHA",
+      "name": "Dr. Ayesha Khan",
+      "title": "Senior OB-GYN Consultant",
+      "department_id": "DEPT_OBGYN",
+      "services": [
+        "SVC_PRENATAL_CHECK",
+        "SVC_ULTRASOUND"
+      ],
+      "room": "C-302",
+      "languages": [
+        "English",
+        "Urdu",
+        "Arabic"
+      ],
+      "experience_years": 16
+    },
+    {
+      "id": "SPEC_DR_SAAD",
+      "name": "Dr. Saadullah Baig",
+      "title": "Physical Medicine & Rehab Specialist",
+      "department_id": "DEPT_ORTHOPEDICS",
+      "services": [
+        "SVC_PHYSIOTHERAPY"
+      ],
+      "room": "D-003",
+      "languages": [
+        "English",
+        "Urdu"
+      ],
+      "experience_years": 8
+    },
+    {
+      "id": "SPEC_DR_RABIA",
+      "name": "Dr. Rabia Shah",
+      "title": "General Physician (Internal Med)",
+      "department_id": "DEPT_INTERNAL_MED",
+      "services": [
+        "SVC_BLOOD_TEST"
+      ],
+      "room": "B-126",
+      "languages": [
+        "English",
+        "Urdu",
+        "Sindhi"
+      ],
+      "experience_years": 7
+    }
+  ],
+  "appointment_slots": [
+    {
+      "id": "SLOT_01",
+      "specialist_id": "SPEC_DR_FAROOQ",
+      "day": "Monday",
+      "time": "09:00-10:00",
+      "status": "BOOKED",
+      "fee_pkr": 3000
+    },
+    {
+      "id": "SLOT_02",
+      "specialist_id": "SPEC_DR_FAROOQ",
+      "day": "Wednesday",
+      "time": "10:00-11:30",
+      "status": "AVAILABLE",
+      "fee_pkr": 3000
+    },
+    {
+      "id": "SLOT_03",
+      "specialist_id": "SPEC_DR_SANA",
+      "day": "Monday",
+      "time": "10:30-12:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 2800
+    },
+    {
+      "id": "SLOT_04",
+      "specialist_id": "SPEC_DR_SANA",
+      "day": "Thursday",
+      "time": "14:00-16:00",
+      "status": "LIMITED",
+      "fee_pkr": 2800
+    },
+    {
+      "id": "SLOT_05",
+      "specialist_id": "SPEC_DR_AMNA",
+      "day": "Monday",
+      "time": "09:00-12:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 2000
+    },
+    {
+      "id": "SLOT_06",
+      "specialist_id": "SPEC_DR_AMNA",
+      "day": "Wednesday",
+      "time": "09:00-12:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 2000
+    },
+    {
+      "id": "SLOT_07",
+      "specialist_id": "SPEC_DR_BILAL",
+      "day": "Tuesday",
+      "time": "11:00-14:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 1800
+    },
+    {
+      "id": "SLOT_08",
+      "specialist_id": "SPEC_DR_BILAL",
+      "day": "Saturday",
+      "time": "09:00-13:00",
+      "status": "LIMITED",
+      "fee_pkr": 1800
+    },
+    {
+      "id": "SLOT_09",
+      "specialist_id": "SPEC_DR_KAMRAN",
+      "day": "Monday",
+      "time": "11:00-13:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 2500
+    },
+    {
+      "id": "SLOT_10",
+      "specialist_id": "SPEC_DR_KAMRAN",
+      "day": "Thursday",
+      "time": "10:00-12:00",
+      "status": "LIMITED",
+      "fee_pkr": 2500
+    },
+    {
+      "id": "SLOT_11",
+      "specialist_id": "SPEC_DR_HINA",
+      "day": "Tuesday",
+      "time": "09:30-11:30",
+      "status": "AVAILABLE",
+      "fee_pkr": 3200
+    },
+    {
+      "id": "SLOT_12",
+      "specialist_id": "SPEC_DR_HINA",
+      "day": "Friday",
+      "time": "10:00-12:00",
+      "status": "LIMITED",
+      "fee_pkr": 3200
+    },
+    {
+      "id": "SLOT_13",
+      "specialist_id": "SPEC_DR_ZAFAR",
+      "day": "Wednesday",
+      "time": "11:00-13:30",
+      "status": "LIMITED",
+      "fee_pkr": 3500
+    },
+    {
+      "id": "SLOT_14",
+      "specialist_id": "SPEC_DR_ZAFAR",
+      "day": "Friday",
+      "time": "14:00-16:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 3500
+    },
+    {
+      "id": "SLOT_15",
+      "specialist_id": "SPEC_DR_NADIA",
+      "day": "Monday",
+      "time": "08:30-12:30",
+      "status": "AVAILABLE",
+      "fee_pkr": 2200
+    },
+    {
+      "id": "SLOT_16",
+      "specialist_id": "SPEC_DR_NADIA",
+      "day": "Tuesday",
+      "time": "14:00-17:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 2200
+    },
+    {
+      "id": "SLOT_17",
+      "specialist_id": "SPEC_DR_NADIA",
+      "day": "Thursday",
+      "time": "09:00-13:00",
+      "status": "LIMITED",
+      "fee_pkr": 2200
+    },
+    {
+      "id": "SLOT_18",
+      "specialist_id": "SPEC_DR_OMAR",
+      "day": "Daily (24/7)",
+      "time": "00:00-23:59",
+      "status": "AVAILABLE",
+      "fee_pkr": 1500
+    },
+    {
+      "id": "SLOT_19",
+      "specialist_id": "SPEC_DR_MEHWISH",
+      "day": "Tuesday",
+      "time": "10:00-13:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 2000
+    },
+    {
+      "id": "SLOT_20",
+      "specialist_id": "SPEC_DR_SALMAN",
+      "day": "Wednesday",
+      "time": "09:30-12:30",
+      "status": "AVAILABLE",
+      "fee_pkr": 2200
+    },
+    {
+      "id": "SLOT_21",
+      "specialist_id": "SPEC_DR_FAISAL",
+      "day": "Thursday",
+      "time": "11:00-14:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 2000
+    },
+    {
+      "id": "SLOT_22",
+      "specialist_id": "SPEC_DR_IMRAN",
+      "day": "Monday",
+      "time": "09:00-13:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 1800
+    },
+    {
+      "id": "SLOT_23",
+      "specialist_id": "SPEC_DR_IMRAN",
+      "day": "Friday",
+      "time": "09:00-12:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 1800
+    },
+    {
+      "id": "SLOT_24",
+      "specialist_id": "SPEC_DR_AYESHA",
+      "day": "Monday",
+      "time": "10:00-13:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 2500
+    },
+    {
+      "id": "SLOT_25",
+      "specialist_id": "SPEC_DR_AYESHA",
+      "day": "Thursday",
+      "time": "10:00-13:00",
+      "status": "LIMITED",
+      "fee_pkr": 2500
+    },
+    {
+      "id": "SLOT_26",
+      "specialist_id": "SPEC_DR_SAAD",
+      "day": "Tuesday",
+      "time": "09:00-13:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 1600
+    },
+    {
+      "id": "SLOT_27",
+      "specialist_id": "SPEC_DR_RABIA",
+      "day": "Wednesday",
+      "time": "14:00-17:00",
+      "status": "AVAILABLE",
+      "fee_pkr": 1500
+    }
+  ],
+  "insurance_panels": [
+    {
+      "id": "INS_STATE_LIFE",
+      "name": "State Life Health Insurance",
+      "tier": "Panel-A"
+    },
+    {
+      "id": "INS_EFU_HEALTH",
+      "name": "EFU Health Care",
+      "tier": "Panel-A"
+    },
+    {
+      "id": "INS_JUBILEE_HEALTH",
+      "name": "Jubilee Life Health Panel",
+      "tier": "Panel-A"
+    },
+    {
+      "id": "INS_SEHAT_CARD",
+      "name": "Sehat Sahulat Program Card",
+      "tier": "Public-Panel"
+    }
+  ],
+  "dept_support_links": [
+    {
+      "source": "DEPT_CARDIOLOGY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_CENTRAL_LAB"
+    },
+    {
+      "source": "DEPT_CARDIOLOGY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_PHARMACY_247"
+    },
+    {
+      "source": "DEPT_CARDIOLOGY",
+      "relation": "COLLABORATES_WITH",
+      "target": "DEPT_RADIOLOGY"
+    },
+    {
+      "source": "DEPT_PEDIATRICS",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_PHARMACY_247"
+    },
+    {
+      "source": "DEPT_PEDIATRICS",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_NICU"
+    },
+    {
+      "source": "DEPT_ORTHOPEDICS",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_REHAB_CENTER"
+    },
+    {
+      "source": "DEPT_ORTHOPEDICS",
+      "relation": "COLLABORATES_WITH",
+      "target": "DEPT_RADIOLOGY"
+    },
+    {
+      "source": "DEPT_NEUROLOGY",
+      "relation": "COLLABORATES_WITH",
+      "target": "DEPT_RADIOLOGY"
+    },
+    {
+      "source": "DEPT_NEUROLOGY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_REHAB_CENTER"
+    },
+    {
+      "source": "DEPT_ONCOLOGY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_CENTRAL_LAB"
+    },
+    {
+      "source": "DEPT_ONCOLOGY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_BLOOD_BANK"
+    },
+    {
+      "source": "DEPT_ONCOLOGY",
+      "relation": "COLLABORATES_WITH",
+      "target": "DEPT_RADIOLOGY"
+    },
+    {
+      "source": "DEPT_INTERNAL_MED",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_CENTRAL_LAB"
+    },
+    {
+      "source": "DEPT_INTERNAL_MED",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_PHARMACY_247"
+    },
+    {
+      "source": "DEPT_OBGYN",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_NICU"
+    },
+    {
+      "source": "DEPT_OBGYN",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_CENTRAL_LAB"
+    },
+    {
+      "source": "DEPT_EMERGENCY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_ICU"
+    },
+    {
+      "source": "DEPT_EMERGENCY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_BLOOD_BANK"
+    },
+    {
+      "source": "DEPT_EMERGENCY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_IMAGING_SUITE"
+    },
+    {
+      "source": "DEPT_EMERGENCY",
+      "relation": "REFERS_TO_SUPPORT",
+      "target": "FAC_PHARMACY_247"
+    }
+  ]
+}

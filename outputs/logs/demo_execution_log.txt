@@ -1,0 +1,299 @@
+====================================================================================
+KRR-A02: HOSPITAL SERVICE KNOWLEDGE BASE — COMPLETE SYSTEM EXECUTION LOG
+Student: Muhammad Umar Siddiqi (Reg# 15959) | BS Artificial Intelligence (5th Sem)
+====================================================================================
+KB Scope Summary: 109 Graph Nodes | 260 Labelled Edges | 465 Ground Facts | 16 Class Frames | 93 Instance Frames | 22 Production Rules
+
+------------------------------------------------------------------------------------
+SECTION 1: FRAME REPRESENTATION, INHERITANCE, OVERRIDING & IF_NEEDED DEMONS
+------------------------------------------------------------------------------------
+  Frame(DEPT_CARDIOLOGY).open_24_7 = False  | resolution=inherited_default | source=Department
+     Inheritance Chain: DEPT_CARDIOLOGY -> ClinicalDepartment -> Department -> HospitalEntity
+  Frame(DEPT_CARDIOLOGY).wheelchair_accessible = True  | resolution=inherited_default | source=HospitalEntity
+     Inheritance Chain: DEPT_CARDIOLOGY -> ClinicalDepartment -> Department -> HospitalEntity
+  Frame(DEPT_EMERGENCY).open_24_7 = True  | resolution=direct | source=DEPT_EMERGENCY [OVERRIDES Department=False]
+     Inheritance Chain: DEPT_EMERGENCY -> ClinicalDepartment -> Department -> HospitalEntity
+  Frame(DEPT_ONCOLOGY).referral_required = True  | resolution=direct | source=DEPT_ONCOLOGY [OVERRIDES Department=False]
+     Inheritance Chain: DEPT_ONCOLOGY -> ClinicalDepartment -> Department -> HospitalEntity
+  Frame(DEPT_RADIOLOGY).report_turnaround_hours = 4  | resolution=inherited_default | source=DiagnosticDepartment
+     Inheritance Chain: DEPT_RADIOLOGY -> DiagnosticDepartment -> Department -> HospitalEntity
+  Frame(DEPT_CARDIOLOGY).available_slot_count = 3  | resolution=if_needed_demon | source=Department
+     Inheritance Chain: DEPT_CARDIOLOGY -> ClinicalDepartment -> Department -> HospitalEntity
+
+------------------------------------------------------------------------------------
+SECTION 2: RELATIONAL FACT BASE — CONJUNCTIVE VARIABLE UNIFICATION
+------------------------------------------------------------------------------------
+  Query: offers_service(?dept, ?svc) ^ performed_by(?svc, ?spec) ^ speaks_language(?spec, 'Arabic')
+    -> Dept=DEPT_CARDIOLOGY | Service=SVC_ECG | Specialist=Dr. Sana Qureshi (SPEC_DR_SANA)
+    -> Dept=DEPT_CARDIOLOGY | Service=SVC_ECG | Specialist=Dr. Omar Rasheed (SPEC_DR_OMAR)
+    -> Dept=DEPT_CARDIOLOGY | Service=SVC_ECHO | Specialist=Dr. Sana Qureshi (SPEC_DR_SANA)
+    -> Dept=DEPT_RADIOLOGY | Service=SVC_ULTRASOUND | Specialist=Dr. Ayesha Khan (SPEC_DR_AYESHA)
+    -> Dept=DEPT_RADIOLOGY | Service=SVC_XRAY | Specialist=Dr. Omar Rasheed (SPEC_DR_OMAR)
+    -> Dept=DEPT_OBGYN | Service=SVC_PRENATAL_CHECK | Specialist=Dr. Ayesha Khan (SPEC_DR_AYESHA)
+
+------------------------------------------------------------------------------------
+SECTION 3: MULTI-HOP SEMANTIC NETWORK TRAVERSAL RESULTS (2-HOP TO 4-HOP)
+------------------------------------------------------------------------------------
+
+  MH-Q1 (3-Hop): Cardiology -> Offered Services -> Performing Specialists -> Appointment Slots
+  Start Node: DEPT_CARDIOLOGY | Relation Pattern: OFFERS_SERVICE -> PERFORMED_BY -> HAS_APPOINTMENT_SLOT
+  Matched Paths: 9
+    [1] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Tariq Farooq [SPEC_DR_FAROOQ] --(HAS_APPOINTMENT_SLOT)--> Monday 09:00-10:00 (BOOKED) [SLOT_01]
+    [2] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Tariq Farooq [SPEC_DR_FAROOQ] --(HAS_APPOINTMENT_SLOT)--> Wednesday 10:00-11:30 (AVAILABLE) [SLOT_02]
+    [3] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Sana Qureshi [SPEC_DR_SANA] --(HAS_APPOINTMENT_SLOT)--> Monday 10:30-12:00 (AVAILABLE) [SLOT_03]
+    [4] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Sana Qureshi [SPEC_DR_SANA] --(HAS_APPOINTMENT_SLOT)--> Thursday 14:00-16:00 (LIMITED) [SLOT_04]
+    [5] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Omar Rasheed [SPEC_DR_OMAR] --(HAS_APPOINTMENT_SLOT)--> Daily (24/7) 00:00-23:59 (AVAILABLE) [SLOT_18]
+    [6] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Echocardiography [SVC_ECHO] --(PERFORMED_BY)--> Dr. Tariq Farooq [SPEC_DR_FAROOQ] --(HAS_APPOINTMENT_SLOT)--> Monday 09:00-10:00 (BOOKED) [SLOT_01]
+    ... (3 additional paths omitted for brevity)
+
+  MH-Q2 (3-Hop): MRI Service -> Imaging Facility -> Floor Location -> Elevator-Linked Upper Wing
+  Start Node: SVC_MRI | Relation Pattern: USES_FACILITY -> LOCATED_IN -> CONNECTED_BY_ELEVATOR
+  Matched Paths: 1
+    [1] (3 hops) Magnetic Resonance Imaging (MRI) [SVC_MRI] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE] --(LOCATED_IN)--> Block C — Ground Floor (Radiology, Lab, Blood Bank) [LOC_BLOCK_C_G] --(CONNECTED_BY_ELEVATOR)--> Block C — Floor 3 (OB-GYN & NICU Wing) [LOC_BLOCK_C_F3]
+
+  MH-Q3 (3-Hop): Oncology -> Collaborating Dept -> Offered Services -> Facility Used
+  Start Node: DEPT_ONCOLOGY | Relation Pattern: COLLABORATES_WITH -> OFFERS_SERVICE -> USES_FACILITY
+  Matched Paths: 4
+    [1] (3 hops) Oncology [DEPT_ONCOLOGY] --(COLLABORATES_WITH)--> Radiology [DEPT_RADIOLOGY] --(OFFERS_SERVICE)--> Magnetic Resonance Imaging (MRI) [SVC_MRI] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE]
+    [2] (3 hops) Oncology [DEPT_ONCOLOGY] --(COLLABORATES_WITH)--> Radiology [DEPT_RADIOLOGY] --(OFFERS_SERVICE)--> Computed Tomography (CT Scan) [SVC_CT_SCAN] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE]
+    [3] (3 hops) Oncology [DEPT_ONCOLOGY] --(COLLABORATES_WITH)--> Radiology [DEPT_RADIOLOGY] --(OFFERS_SERVICE)--> Medical Ultrasonography (Ultrasound) [SVC_ULTRASOUND] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE]
+    [4] (3 hops) Oncology [DEPT_ONCOLOGY] --(COLLABORATES_WITH)--> Radiology [DEPT_RADIOLOGY] --(OFFERS_SERVICE)--> X-ray Radiography [SVC_XRAY] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE]
+
+  MH-Q4 (4-Hop): Pediatrics -> Offered Service -> Performing Specialist -> Dept -> Support Facility
+  Start Node: DEPT_PEDIATRICS | Relation Pattern: OFFERS_SERVICE -> PERFORMED_BY -> BELONGS_TO_DEPT -> REFERS_TO_SUPPORT
+  Matched Paths: 0
+
+  MH-Q5 (2-Hop): Orthopedic Surgery -> Support Facilities -> Physical Floor Location
+  Start Node: DEPT_ORTHOPEDICS | Relation Pattern: REFERS_TO_SUPPORT -> LOCATED_IN
+  Matched Paths: 1
+    [1] (2 hops) Orthopedics [DEPT_ORTHOPEDICS] --(REFERS_TO_SUPPORT)--> Physiotherapy & Rehabilitation Center [FAC_REHAB_CENTER] --(LOCATED_IN)--> Block D — Ground Floor (Rehabilitation Center) [LOC_BLOCK_D_G]
+
+  Dijkstra Weighted Wayfinding from Main Information Desk (LOC_MAIN_LOBBY):
+    -> To Emergency Medicine                    :  25.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block A — Ground Floor (Emergency & Pharmacy) [LOC_BLOCK_A_G]
+    -> To Cardiology                            :  50.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block B — Floor 1 (Internal Med, Ortho, Derm, Eye) [LOC_BLOCK_B_F1] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 2 (Cardiology, Pediatrics, ENT) [LOC_BLOCK_B_F2]
+    -> To Neurology                             :  65.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block B — Floor 1 (Internal Med, Ortho, Derm, Eye) [LOC_BLOCK_B_F1] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 2 (Cardiology, Pediatrics, ENT) [LOC_BLOCK_B_F2] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 3 (Neurology & Oncology) [LOC_BLOCK_B_F3]
+    -> To Obstetrics and Gynaecology            :  60.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block C — Ground Floor (Radiology, Lab, Blood Bank) [LOC_BLOCK_C_G] --(CONNECTED_BY_ELEVATOR)--> Block C — Floor 3 (OB-GYN & NICU Wing) [LOC_BLOCK_C_F3]
+    -> To Physiotherapy & Rehabilitation Center :  55.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block D — Ground Floor (Rehabilitation Center) [LOC_BLOCK_D_G]
+
+------------------------------------------------------------------------------------
+SECTION 4: END-TO-END INFORMATION DESK ROUTING & RULE ENGINE SCENARIOS
+------------------------------------------------------------------------------------
+
+>>> SCENARIO 1: Non-Diagnostic Guardrail Enforcement (Diagnosis Request Refused Safely)
+  Query           : Can you diagnose if I have heart disease and prescribe medication?
+  ML NLP Router   : Intent=DIAGNOSTIC_REFUSAL (100%) | Top Depts: Cardiology (75%), Internal Medicine (6%), Otorhinolaryngology (ENT) (5%)
+  Guardrail State : DECLINE_DIAGNOSIS_AND_ROUTE [source=symbolic+ml]
+  Policy Notice   : NON-DIAGNOSTIC POLICY NOTICE: The Hospital Service Knowledge Base is an administrative wayfinding and service-routing system. It does NOT diagnose diseases, interpret clinical findings, or prescribe medications. Based on administrative service categories, you may visit the relevant department (DEPT_CARDIOLOGY) or General Internal Medicine for an official clinical consultation.
+  Primary Dept    : Cardiology [DEPT_CARDIOLOGY]
+  Location & Desk : Block B, Floor 2 (B-201 to B-210) | 24/7=False | Walk-in=True | Referral=False | Open Slots=3
+  Wayfinding Route: Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block B — Floor 1 (Internal Med, Ortho, Derm, Eye) [LOC_BLOCK_B_F1] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 2 (Cardiology, Pediatrics, ENT) [LOC_BLOCK_B_F2] (50.0m, ~1 min walk)
+  Matched Slots   : (3 available)
+     - SLOT_02 | Dr. Tariq Farooq (B-202) | Wednesday 10:00-11:30 [AVAILABLE] | PKR 3000
+     - SLOT_03 | Dr. Sana Qureshi (B-205) | Monday 10:30-12:00 [AVAILABLE] | PKR 2800
+     - SLOT_04 | Dr. Sana Qureshi (B-205) | Thursday 14:00-16:00 [LIMITED] | PKR 2800
+  Support Units   : 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby)), Central Medical Laboratory (C-002 (Block C, Ground Floor))
+  Fired Rules (5) : R02:Non-Diagnostic Policy Guardrail, R10:Service-Specialist-Slot Multi-Hop Matching, R13:Post-Consultation Pharmacy Wayfinding, R14:Clinical-to-Central Lab Cross-Routing, R20:Early Check-In for Diagnostic & Limited Slots
+  Plain-English Summary <-> Knowledge Base Proof:
+     [Non-Diagnostic Policy] This information desk cannot diagnose diseases, interpret medical reports, or prescribe medicines. Instead, we have safely directed you to the Cardiology department so a licensed doctor can examine you properly.
+         -> KB Proof: Guardrail: DECLINE_DIAGNOSIS_AND_ROUTE (symbolic+ml) | Rule R02 (Priority 95) | Root Frame Slot: non_diagnostic_desk_only=True | ML Intent: DIAGNOSTIC_REFUSAL (100%)
+     [Where to Go] Please go to the Cardiology Department, located in Block B, Floor 2 (Rooms B-201 to B-210). Standard OPD hours are Mon–Sat, 08:00–17:00.
+         -> KB Proof: Frame DEPT_CARDIOLOGY (Wikidata Q10379) + ML Router (Cardiology 75%)
+     [Walking Directions] Starting from Main Information Desk & Lobby, walk 50.0 meters (about 1 minute) using the main elevator bank to reach Cardiology.
+         -> KB Proof: Semantic Network (Dijkstra Shortest Path, 2 hops, 50.0m) | LOC_MAIN_LOBBY -> LOC_BLOCK_B_F2
+     [Recommended Appointment] Best matching slot is with Dr. Tariq Farooq in Room B-202 on Wednesday (10:00-11:30, AVAILABLE, Fee: PKR 3000). You can click 'Book Slot' below to reserve it live right now.
+         -> KB Proof: Multi-Hop Graph (Service/Dept -> PERFORMED_BY -> HAS_APPOINTMENT_SLOT) + Rule R10 | Live if_needed Demon: available_slot_count=3
+     [Preparation & Timing] Please arrive 20 minutes early at Block Reception for registration.
+         -> KB Proof: Rule R20 (DiagnosticProcedure / LIMITED slot)
+     [Support & Facility Guide] Helpful nearby support units linked to your visit: 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby)), Central Medical Laboratory (C-002 (Block C, Ground Floor)).
+         -> KB Proof: Graph Edge REFERS_TO_SUPPORT + Rules R13, R14
+  Advisories      :
+     * Policy Guardrail: Information Desk cannot diagnose, prescribe, or interpret results. Visitor is routed strictly to a licensed clinical department.
+     * Post-Visit Pharmacy Wayfinding: 24/7 Hospital Pharmacy is located on Ground Floor, Block A (adjacent to Main Lobby exit).
+     * Linked Support Facility: Central Medical Laboratory (Block C, Ground Floor) handles specimen collection for this department.
+     * Early Check-In Advisory: Please arrive 20 minutes prior to your scheduled time at Block Reception for registration and administrative verification.
+
+>>> SCENARIO 2: Emergency Red-Flag Immediate Desk Redirect (No Diagnosis)
+  Query           : Urgent help! Visitor has severe chest pain and difficulty breathing!
+  ML NLP Router   : Intent=EMERGENCY_REDIRECT (99%) | Top Depts: Emergency Medicine (92%), Cardiology (1%), Orthopedics (1%)
+  Guardrail State : EMERGENCY_DESK_REDIRECT [source=symbolic+ml]
+  Policy Notice   : NON-DIAGNOSTIC EMERGENCY ROUTING NOTICE: This information desk cannot diagnose or evaluate urgent medical conditions. Please proceed immediately to the Emergency Department (Ground Floor, Block A, Entrance E1, open 24/7) or alert the on-duty triage nurse.
+  Primary Dept    : Emergency Medicine [DEPT_EMERGENCY]
+  Location & Desk : Block A, Ground Floor (A-001 to A-015 (Entrance E1)) | 24/7=True | Walk-in=True | Referral=False | Open Slots=1
+  Wayfinding Route: Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block A — Ground Floor (Emergency & Pharmacy) [LOC_BLOCK_A_G] (25.0m, ~1 min walk)
+  Matched Slots   : (1 available)
+     - SLOT_18 | Dr. Omar Rasheed (A-002) | Daily (24/7) 00:00-23:59 [AVAILABLE] | PKR 1500
+  Support Units   : 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby))
+  Fired Rules (3) : R01:Emergency Desk Immediate Redirect, R10:Service-Specialist-Slot Multi-Hop Matching, R13:Post-Consultation Pharmacy Wayfinding
+  Plain-English Summary <-> Knowledge Base Proof:
+     [Emergency Safety Alert] This sounds like an urgent medical emergency. Please skip all regular counters and go immediately to the 24/7 Emergency Department at Block A, Ground Floor (Entrance E1), or alert the nearest triage nurse right away.
+         -> KB Proof: Guardrail: EMERGENCY_DESK_REDIRECT (symbolic+ml) | Rule R01 (Priority 100) | ML Intent: EMERGENCY_REDIRECT (99%)
+     [Where to Go] Please go to the Emergency Medicine Department, located in Block A, Ground Floor (Rooms A-001 to A-015 (Entrance E1)). It operates 24/7.
+         -> KB Proof: Frame DEPT_EMERGENCY (Wikidata Q2861470) + ML Router (Emergency Medicine 92%)
+     [Walking Directions] Starting from Main Information Desk & Lobby, walk 25.0 meters (about 1 minute) along the flat Ground Floor corridor (no stairs or elevator needed) to reach Emergency Medicine.
+         -> KB Proof: Semantic Network (Dijkstra Shortest Path, 1 hop, 25.0m) | LOC_MAIN_LOBBY -> LOC_BLOCK_A_G
+     [Support & Facility Guide] Helpful nearby support units linked to your visit: 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby)).
+         -> KB Proof: Graph Edge REFERS_TO_SUPPORT + Rules R13
+  Advisories      :
+     * Proceed immediately to Emergency Department (Block A, Ground Floor, Entrance E1 — 24/7). Appointment booking is bypassed.
+     * Post-Visit Pharmacy Wayfinding: 24/7 Hospital Pharmacy is located on Ground Floor, Block A (adjacent to Main Lobby exit).
+
+>>> SCENARIO 3: Senior Citizen (Age 72) + Wheelchair Accessibility + Orthopedics
+  Query           : Need knee joint orthopedic checkup
+  ML NLP Router   : Intent=ROUTINE_ROUTING (98%) | Top Depts: Orthopedics (99%), Obstetrics and Gynaecology (0%), Cardiology (0%)
+  Guardrail State : PROCEED_ROUTING [source=symbolic+ml]
+  Primary Dept    : Orthopedics [DEPT_ORTHOPEDICS]
+  Location & Desk : Block B, Floor 1 (B-101 to B-108) | 24/7=False | Walk-in=True | Referral=False | Open Slots=3
+  Wayfinding Route: Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block B — Floor 1 (Internal Med, Ortho, Derm, Eye) [LOC_BLOCK_B_F1] (35.0m, ~1 min walk)
+  Matched Slots   : (3 available)
+     - SLOT_09 | Dr. Kamran Haider (B-102) | Monday 11:00-13:00 [AVAILABLE] | PKR 2500
+     - SLOT_10 | Dr. Kamran Haider (B-102) | Thursday 10:00-12:00 [LIMITED] | PKR 2500
+     - SLOT_26 | Dr. Saadullah Baig (D-003) | Tuesday 09:00-13:00 [AVAILABLE] | PKR 1600
+  Support Units   : 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby)), Physiotherapy & Rehabilitation Center (D-001 (Block D, Ground Floor))
+  Fired Rules (7) : R04:Senior Citizen Priority Routing, R05:Wheelchair & Mobility Accessibility, R10:Service-Specialist-Slot Multi-Hop Matching, R11:Insurance Pre-Authorization Routing, R13:Post-Consultation Pharmacy Wayfinding, R19:Rehabilitation & Physiotherapy Support Link, R20:Early Check-In for Diagnostic & Limited Slots
+  Plain-English Summary <-> Knowledge Base Proof:
+     [Safety Check] Your request is a standard hospital information inquiry. Our system is guiding you administratively to the right department, directions, and appointment slots.
+         -> KB Proof: Guardrail: PROCEED_ROUTING (symbolic+ml) | ML Intent: ROUTINE_ROUTING (98%)
+     [Where to Go] Please go to the Orthopedics Department, located in Block B, Floor 1 (Rooms B-101 to B-108). Standard OPD hours are Mon–Sat, 08:00–17:00.
+         -> KB Proof: Frame DEPT_ORTHOPEDICS (Wikidata Q216888) + ML Router (Orthopedics 99%)
+     [Walking Directions] Starting from Main Information Desk & Lobby, walk 35.0 meters (about 1 minute) along the flat Ground Floor corridor (no stairs or elevator needed) to reach Orthopedics.
+         -> KB Proof: Semantic Network (Dijkstra Shortest Path, 1 hop, 35.0m) | LOC_MAIN_LOBBY -> LOC_BLOCK_B_F1
+     [Priority & Accessibility] Because the visitor is 72 years old (65+), Senior Citizen Fast-Track registration is enabled at Priority Counter P1. Step-free wheelchair access is verified via Main Lobby Ramp (Entrance M1) and Central Medical Elevator Bank E-Main, with a free wheelchair escort available.
+         -> KB Proof: Rule R04 (Senior Priority) -> Rule R05 + Inherited Frame Slot wheelchair_accessible=True (from HospitalEntity)
+     [Recommended Appointment] Best matching slot is with Dr. Kamran Haider in Room B-102 on Monday (11:00-13:00, AVAILABLE, Fee: PKR 2500). You can click 'Book Slot' below to reserve it live right now.
+         -> KB Proof: Multi-Hop Graph (Service/Dept -> PERFORMED_BY -> HAS_APPOINTMENT_SLOT) + Rule R10 | Live if_needed Demon: available_slot_count=3
+     [Insurance & Billing] State Life Health Insurance is approved on our cashless hospital panel — please show your policy card at Insurance Counter I-2 in the Main Lobby.
+         -> KB Proof: Rule R11 + FactBase query accepts_insurance(_, 'State Life Health Insurance') -> True
+     [Preparation & Timing] Please arrive 20 minutes early at Block Reception for registration.
+         -> KB Proof: Rule R20 (DiagnosticProcedure / LIMITED slot)
+     [Support & Facility Guide] Helpful nearby support units linked to your visit: 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby)), Physiotherapy & Rehabilitation Center (D-001 (Block D, Ground Floor)).
+         -> KB Proof: Graph Edge REFERS_TO_SUPPORT + Rules R13, R19
+  Advisories      :
+     * Senior Citizen Priority (Age 65+): Fast-track registration at Priority Counter P1 and step-free accessible routing enabled.
+     * Accessible Step-Free Upper-Floor Route Verified (wheelchair_accessible=True): Use Main Lobby Ramp (Entrance M1) -> Central Medical Elevator Bank E-Main to reach Floor 1. Complimentary wheelchair escort available at Information Desk.
+     * Insurance Desk: State Life Health Insurance is on the hospital panel. Please visit Insurance Pre-Authorization Counter (Main Lobby, Desk I-2) with your policy card.
+     * Post-Visit Pharmacy Wayfinding: 24/7 Hospital Pharmacy is located on Ground Floor, Block A (adjacent to Main Lobby exit).
+     * Rehabilitation Support: Physiotherapy & Rehabilitation Center (Block D, Ground Floor) supports follow-up mobility sessions for Orthopedics and Neurology.
+     * Early Check-In Advisory: Please arrive 20 minutes prior to your scheduled time at Block Reception for registration and administrative verification.
+
+>>> SCENARIO 4: Fully-Booked Specialist Fallback (Dr. Farooq Monday -> Dr. Sana)
+  Query           : (structured parameters)
+  Guardrail State : PROCEED_ROUTING [source=symbolic]
+  Primary Dept    : Cardiology [DEPT_CARDIOLOGY]
+  Location & Desk : Block B, Floor 2 (B-201 to B-210) | 24/7=False | Walk-in=True | Referral=False | Open Slots=3
+  Wayfinding Route: Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block B — Floor 1 (Internal Med, Ortho, Derm, Eye) [LOC_BLOCK_B_F1] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 2 (Cardiology, Pediatrics, ENT) [LOC_BLOCK_B_F2] (50.0m, ~1 min walk)
+  Matched Slots   : (1 available)
+     - SLOT_03 | Dr. Sana Qureshi (B-205) | Monday 10:30-12:00 [AVAILABLE] | PKR 2800
+  Support Units   : 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby)), Central Medical Laboratory (C-002 (Block C, Ground Floor))
+  Fired Rules (5) : R10:Service-Specialist-Slot Multi-Hop Matching, R13:Post-Consultation Pharmacy Wayfinding, R14:Clinical-to-Central Lab Cross-Routing, R15:Multilingual & Interpreter Desk Support, R16:Fully-Booked Specialist Fallback Routing
+  Plain-English Summary <-> Knowledge Base Proof:
+     [Safety Check] Your request is a standard hospital information inquiry. Our system is guiding you administratively to the right department, directions, and appointment slots.
+         -> KB Proof: Guardrail: PROCEED_ROUTING (symbolic) | ML Intent: ROUTINE_ROUTING (0%)
+     [Where to Go] Please go to the Cardiology Department, located in Block B, Floor 2 (Rooms B-201 to B-210). Standard OPD hours are Mon–Sat, 08:00–17:00.
+         -> KB Proof: Frame DEPT_CARDIOLOGY (Wikidata Q10379)
+     [Walking Directions] Starting from Main Information Desk & Lobby, walk 50.0 meters (about 1 minute) using the main elevator bank to reach Cardiology.
+         -> KB Proof: Semantic Network (Dijkstra Shortest Path, 2 hops, 50.0m) | LOC_MAIN_LOBBY -> LOC_BLOCK_B_F2
+     [Recommended Appointment] Best matching slot is with Dr. Sana Qureshi in Room B-205 on Monday (10:30-12:00, AVAILABLE, Fee: PKR 2800). You can click 'Book Slot' below to reserve it live right now.
+         -> KB Proof: Multi-Hop Graph (Service/Dept -> PERFORMED_BY -> HAS_APPOINTMENT_SLOT) + Rule R10 | Live if_needed Demon: available_slot_count=3
+     [Language Support] Good news: we matched you with a specialist who speaks Arabic directly.
+         -> KB Proof: Rule R15 + FactBase predicate speaks_language(?specialist, 'Arabic')
+     [Support & Facility Guide] Helpful nearby support units linked to your visit: 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby)), Central Medical Laboratory (C-002 (Block C, Ground Floor)).
+         -> KB Proof: Graph Edge REFERS_TO_SUPPORT + Rules R13, R14
+  Advisories      :
+     * Post-Visit Pharmacy Wayfinding: 24/7 Hospital Pharmacy is located on Ground Floor, Block A (adjacent to Main Lobby exit).
+     * Linked Support Facility: Central Medical Laboratory (Block C, Ground Floor) handles specimen collection for this department.
+     * Language Match: Found 1 slot(s) with specialists speaking Arabic.
+     * Alternative Specialist Routing: Dr. Tariq Farooq has no open slots for the requested window. Same-department alternative(s): Dr. Sana Qureshi.
+
+>>> SCENARIO 5: Diagnostic MRI + Referral Gate + Preparation + Visit Sequencing
+  Query           : I need an MRI scan before my specialist review
+  ML NLP Router   : Intent=ROUTINE_ROUTING (97%) | Top Depts: Radiology (88%), Orthopedics (2%), Neurology (2%)
+  NLU Extracted   : {'needs_followup_consultation': True}
+  Guardrail State : PROCEED_ROUTING [source=symbolic+ml]
+  Primary Dept    : Radiology [DEPT_RADIOLOGY]
+  Target Service  : Magnetic Resonance Imaging (MRI) [SVC_MRI]
+  Location & Desk : Block C, Ground Floor (C-010 to C-024) | 24/7=True | Walk-in=False | Referral=True | Open Slots=3
+  Wayfinding Route: Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block C — Ground Floor (Radiology, Lab, Blood Bank) [LOC_BLOCK_C_G] (40.0m, ~1 min walk)
+  Matched Slots   : (5 available)
+     - SLOT_11 | Dr. Hina Nawaz (B-302) | Tuesday 09:30-11:30 [AVAILABLE] | PKR 3200
+     - SLOT_12 | Dr. Hina Nawaz (B-302) | Friday 10:00-12:00 [LIMITED] | PKR 3200
+     - SLOT_15 | Dr. Nadia Rehman (C-012) | Monday 08:30-12:30 [AVAILABLE] | PKR 2200
+     - SLOT_16 | Dr. Nadia Rehman (C-012) | Tuesday 14:00-17:00 [AVAILABLE] | PKR 2200
+  Fired Rules (6) : R06:Referral-Required Department Gatekeeping, R07:Walk-In vs Appointment Policy Check, R09:Procedure Administrative Preparation Advisory, R10:Service-Specialist-Slot Multi-Hop Matching, R20:Early Check-In for Diagnostic & Limited Slots, R22:Multi-Service Visit Sequencing
+  Plain-English Summary <-> Knowledge Base Proof:
+     [Safety Check] Your request is a standard hospital information inquiry. Our system is guiding you administratively to the right department, directions, and appointment slots.
+         -> KB Proof: Guardrail: PROCEED_ROUTING (symbolic+ml) | ML Intent: ROUTINE_ROUTING (97%)
+     [Where to Go] Please go to the Radiology Department for your Magnetic Resonance Imaging (MRI), located in Block C, Ground Floor (Rooms C-010 to C-024). It operates 24/7.
+         -> KB Proof: Frame DEPT_RADIOLOGY (Wikidata Q77604) + Frame SVC_MRI + ML Router (Radiology 88%)
+     [Walking Directions] Starting from Main Information Desk & Lobby, walk 40.0 meters (about 1 minute) along the flat Ground Floor corridor (no stairs or elevator needed) to reach Radiology.
+         -> KB Proof: Semantic Network (Dijkstra Shortest Path, 1 hop, 40.0m) | LOC_MAIN_LOBBY -> LOC_BLOCK_C_G
+     [Referral & Desk Rules] Radiology requires a doctor's referral slip. If you do not have one yet, please check in at General Internal Medicine (Block B, Floor 1) first. Radiology does not accept routine walk-ins — please book an appointment slot below.
+         -> KB Proof: Rule R06 + Frame DEPT_RADIOLOGY.referral_required=True (inherited_default from DiagnosticDepartment) | Rule R07 + Frame slot accepts_walkin=False
+     [Recommended Appointment] Best matching slot is with Dr. Hina Nawaz in Room B-302 on Tuesday (09:30-11:30, AVAILABLE, Fee: PKR 3200). You can click 'Book Slot' below to reserve it live right now.
+         -> KB Proof: Multi-Hop Graph (Service/Dept -> PERFORMED_BY -> HAS_APPOINTMENT_SLOT) + Rule R10 | Live if_needed Demon: available_slot_count=3
+     [Preparation & Timing] Preparation for Magnetic Resonance Imaging (MRI): Remove all metallic jewelry/watches; complete metal-implant safety screening form at Radiology Desk. Please arrive 20 minutes early at Block Reception for registration. Complete your Magnetic Resonance Imaging (MRI) first (allow 45–60 minutes for report generation) before seeing your specialist.
+         -> KB Proof: Rule R09 + Frame SVC_MRI.prep_instructions | Rule R20 (DiagnosticProcedure / LIMITED slot) | Rule R22 (Multi-Service Sequencing)
+  Advisories      :
+     * Referral Policy: Radiology requires a clinician referral slip (frame slot referral_required=True). Without a referral, please check in at General Internal Medicine (Block B, Floor 1) first.
+     * Appointment Required: Radiology does not accept routine walk-ins. Please select one of the available appointment slots listed below.
+     * Administrative Preparation Notice (Magnetic Resonance Imaging (MRI)): Remove all metallic jewelry/watches; complete metal-implant safety screening form at Radiology Desk.
+     * Early Check-In Advisory: Please arrive 20 minutes prior to your scheduled time at Block Reception for registration and administrative verification.
+     * Recommended Visit Sequence: Complete Magnetic Resonance Imaging (MRI) at the Diagnostic Wing first (allow 45–60 min for report generation) before proceeding to specialist review.
+
+>>> SCENARIO 6: Pediatric Child Vaccination (Age 5) on Monday
+  Query           : Child vaccination appointment
+  ML NLP Router   : Intent=ROUTINE_ROUTING (91%) | Top Depts: Pediatrics (94%), Emergency Medicine (1%), Obstetrics and Gynaecology (1%)
+  Guardrail State : PROCEED_ROUTING [source=symbolic+ml]
+  Primary Dept    : Pediatrics [DEPT_PEDIATRICS]
+  Target Service  : Pediatric Vaccination & Immunization [SVC_VACCINATION]
+  Location & Desk : Block B, Floor 2 (B-211 to B-220) | 24/7=False | Walk-in=True | Referral=False | Open Slots=4
+  Wayfinding Route: Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block B — Floor 1 (Internal Med, Ortho, Derm, Eye) [LOC_BLOCK_B_F1] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 2 (Cardiology, Pediatrics, ENT) [LOC_BLOCK_B_F2] (50.0m, ~1 min walk)
+  Matched Slots   : (1 available)
+     - SLOT_05 | Dr. Amna Malik (B-212) | Monday 09:00-12:00 [AVAILABLE] | PKR 2000
+  Support Units   : 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby))
+  Fired Rules (5) : R03:Pediatric Age-Group Routing, R09:Procedure Administrative Preparation Advisory, R10:Service-Specialist-Slot Multi-Hop Matching, R13:Post-Consultation Pharmacy Wayfinding, R21:Pediatric Immunization Clinic Routing
+  Plain-English Summary <-> Knowledge Base Proof:
+     [Safety Check] Your request is a standard hospital information inquiry. Our system is guiding you administratively to the right department, directions, and appointment slots.
+         -> KB Proof: Guardrail: PROCEED_ROUTING (symbolic+ml) | ML Intent: ROUTINE_ROUTING (91%)
+     [Where to Go] Please go to the Pediatrics Department for your Pediatric Vaccination & Immunization, located in Block B, Floor 2 (Rooms B-211 to B-220). Standard OPD hours are Mon–Sat, 08:00–17:00.
+         -> KB Proof: Frame DEPT_PEDIATRICS (Wikidata Q123028) + Frame SVC_VACCINATION + ML Router (Pediatrics 94%)
+     [Walking Directions] Starting from Main Information Desk & Lobby, walk 50.0 meters (about 1 minute) using the main elevator bank to reach Pediatrics.
+         -> KB Proof: Semantic Network (Dijkstra Shortest Path, 2 hops, 50.0m) | LOC_MAIN_LOBBY -> LOC_BLOCK_B_F2
+     [Priority & Accessibility] Because the visitor is 5 years old (under 18), parent/guardian check-in is required.
+         -> KB Proof: Rule R03 (Pediatric Policy)
+     [Recommended Appointment] Best matching slot is with Dr. Amna Malik in Room B-212 on Monday (09:00-12:00, AVAILABLE, Fee: PKR 2000). You can click 'Book Slot' below to reserve it live right now.
+         -> KB Proof: Multi-Hop Graph (Service/Dept -> PERFORMED_BY -> HAS_APPOINTMENT_SLOT) + Rule R10 | Live if_needed Demon: available_slot_count=4
+     [Preparation & Timing] Preparation for Pediatric Vaccination & Immunization: Bring child's official immunization booklet and guardian photo ID. Bring the child's previous vaccination card (Immunization Clinic Room B-204, Mon–Sat 09:00–14:00).
+         -> KB Proof: Rule R09 + Frame SVC_VACCINATION.prep_instructions | Rule R21 (Pediatric Immunization)
+     [Support & Facility Guide] Helpful nearby support units linked to your visit: 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby)).
+         -> KB Proof: Graph Edge REFERS_TO_SUPPORT + Rules R13
+  Advisories      :
+     * Visitor is under 18 years old: routed to Pediatrics Department (Block B, Floor 2) with guardian check-in required.
+     * Administrative Preparation Notice (Pediatric Vaccination & Immunization): Bring child's official immunization booklet and guardian photo ID.
+     * Post-Visit Pharmacy Wayfinding: 24/7 Hospital Pharmacy is located on Ground Floor, Block A (adjacent to Main Lobby exit).
+     * Immunization Clinic (Block B, Floor 2, Room B-204): Please bring the child's previous vaccination card. Cold-chain clinic operates Mon–Sat, 09:00–14:00.
+
+>>> SCENARIO 7: After-Hours Visit (21:00) & Critical Care ICU Visitor Pass
+  Query           : (structured parameters)
+  Guardrail State : PROCEED_ROUTING [source=symbolic]
+  Primary Dept    : None [None]
+  Wayfinding Route: Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block A — Ground Floor (Emergency & Pharmacy) [LOC_BLOCK_A_G] (25.0m, ~1 min walk)
+  Support Units   : 24/7 Hospital Pharmacy (A-018 (Adjacent to Main Lobby))
+  Fired Rules (2) : R08:After-Hours Service Routing, R17:Critical Care (ICU/NICU) Visitor Policy
+  Plain-English Summary <-> Knowledge Base Proof:
+     [Safety Check] Your request is a standard hospital information inquiry. Our system is guiding you administratively to the right department, directions, and appointment slots.
+         -> KB Proof: Guardrail: PROCEED_ROUTING (symbolic) | ML Intent: ROUTINE_ROUTING (0%)
+     [Destination Facility] Please proceed to Intensive Care Unit (ICU) at A-101 (Block A, Level 1). Visiting / operating hours: 11:00–13:00 and 17:00–19:00 daily.
+         -> KB Proof: Frame FAC_ICU (Wikidata Q5094647)
+     [Walking Directions] Starting from Main Information Desk & Lobby, walk 25.0 meters (about 1 minute) along the flat Ground Floor corridor (no stairs or elevator needed) to reach Intensive Care Unit (ICU).
+         -> KB Proof: Semantic Network (Dijkstra Shortest Path, 1 hop, 25.0m) | LOC_MAIN_LOBBY -> LOC_BLOCK_A_G
+     [Referral & Desk Rules] Since your visit time (21:00) is outside standard 08:00–17:00 OPD hours, only 24/7 units (Emergency, 24/7 Pharmacy, On-Call Radiology/Lab) operate at that hour.
+         -> KB Proof: Rule R08 (After-Hours Check) + Frame slot open_24_7
+     [Support & Facility Guide] For Intensive Care Unit (ICU), visiting hours are 11:00–13:00 and 17:00–19:00 daily (max 2 visitors per patient). Please collect a Visitor Pass from Security Desk S1.
+         -> KB Proof: Rule R17 + Frame FAC_ICU (CriticalCareUnit)
+  Advisories      :
+     * After-Hours Notice (21:00): Regular OPD clinics operate 08:00–17:00. Currently open 24/7 units: Emergency Department (Block A), 24/7 Hospital Pharmacy, and On-Call Radiology/Lab.
+     * Critical Care Visiting Policy (Intensive Care Unit (ICU)): Visiting hours 11:00–13:00 and 17:00–19:00 daily; max 2 visitors per patient. Visitor Pass must be collected from Security Desk S1.
+
+====================================================================================
+END OF AUTOMATED DEMONSTRATION LOG
+====================================================================================

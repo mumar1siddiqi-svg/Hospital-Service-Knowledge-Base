@@ -1,0 +1,43 @@
+------------------------------------------------------------------------------------
+SECTION 3: MULTI-HOP SEMANTIC NETWORK TRAVERSAL RESULTS (2-HOP TO 4-HOP)
+------------------------------------------------------------------------------------
+
+  MH-Q1 (3-Hop): Cardiology -> Offered Services -> Performing Specialists -> Appointment Slots
+  Start Node: DEPT_CARDIOLOGY | Relation Pattern: OFFERS_SERVICE -> PERFORMED_BY -> HAS_APPOINTMENT_SLOT
+  Matched Paths: 9
+    [1] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Tariq Farooq [SPEC_DR_FAROOQ] --(HAS_APPOINTMENT_SLOT)--> Monday 09:00-10:00 (BOOKED) [SLOT_01]
+    [2] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Tariq Farooq [SPEC_DR_FAROOQ] --(HAS_APPOINTMENT_SLOT)--> Wednesday 10:00-11:30 (AVAILABLE) [SLOT_02]
+    [3] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Sana Qureshi [SPEC_DR_SANA] --(HAS_APPOINTMENT_SLOT)--> Monday 10:30-12:00 (AVAILABLE) [SLOT_03]
+    [4] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Sana Qureshi [SPEC_DR_SANA] --(HAS_APPOINTMENT_SLOT)--> Thursday 14:00-16:00 (LIMITED) [SLOT_04]
+    [5] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Electrocardiography (ECG) [SVC_ECG] --(PERFORMED_BY)--> Dr. Omar Rasheed [SPEC_DR_OMAR] --(HAS_APPOINTMENT_SLOT)--> Daily (24/7) 00:00-23:59 (AVAILABLE) [SLOT_18]
+    [6] (3 hops) Cardiology [DEPT_CARDIOLOGY] --(OFFERS_SERVICE)--> Echocardiography [SVC_ECHO] --(PERFORMED_BY)--> Dr. Tariq Farooq [SPEC_DR_FAROOQ] --(HAS_APPOINTMENT_SLOT)--> Monday 09:00-10:00 (BOOKED) [SLOT_01]
+    ... (3 additional paths omitted for brevity)
+
+  MH-Q2 (3-Hop): MRI Service -> Imaging Facility -> Floor Location -> Elevator-Linked Upper Wing
+  Start Node: SVC_MRI | Relation Pattern: USES_FACILITY -> LOCATED_IN -> CONNECTED_BY_ELEVATOR
+  Matched Paths: 1
+    [1] (3 hops) Magnetic Resonance Imaging (MRI) [SVC_MRI] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE] --(LOCATED_IN)--> Block C — Ground Floor (Radiology, Lab, Blood Bank) [LOC_BLOCK_C_G] --(CONNECTED_BY_ELEVATOR)--> Block C — Floor 3 (OB-GYN & NICU Wing) [LOC_BLOCK_C_F3]
+
+  MH-Q3 (3-Hop): Oncology -> Collaborating Dept -> Offered Services -> Facility Used
+  Start Node: DEPT_ONCOLOGY | Relation Pattern: COLLABORATES_WITH -> OFFERS_SERVICE -> USES_FACILITY
+  Matched Paths: 4
+    [1] (3 hops) Oncology [DEPT_ONCOLOGY] --(COLLABORATES_WITH)--> Radiology [DEPT_RADIOLOGY] --(OFFERS_SERVICE)--> Magnetic Resonance Imaging (MRI) [SVC_MRI] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE]
+    [2] (3 hops) Oncology [DEPT_ONCOLOGY] --(COLLABORATES_WITH)--> Radiology [DEPT_RADIOLOGY] --(OFFERS_SERVICE)--> Computed Tomography (CT Scan) [SVC_CT_SCAN] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE]
+    [3] (3 hops) Oncology [DEPT_ONCOLOGY] --(COLLABORATES_WITH)--> Radiology [DEPT_RADIOLOGY] --(OFFERS_SERVICE)--> Medical Ultrasonography (Ultrasound) [SVC_ULTRASOUND] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE]
+    [4] (3 hops) Oncology [DEPT_ONCOLOGY] --(COLLABORATES_WITH)--> Radiology [DEPT_RADIOLOGY] --(OFFERS_SERVICE)--> X-ray Radiography [SVC_XRAY] --(USES_FACILITY)--> Diagnostic Imaging Suite (MRI/CT/X-Ray) [FAC_IMAGING_SUITE]
+
+  MH-Q4 (4-Hop): Pediatrics -> Offered Service -> Performing Specialist -> Dept -> Support Facility
+  Start Node: DEPT_PEDIATRICS | Relation Pattern: OFFERS_SERVICE -> PERFORMED_BY -> BELONGS_TO_DEPT -> REFERS_TO_SUPPORT
+  Matched Paths: 0
+
+  MH-Q5 (2-Hop): Orthopedic Surgery -> Support Facilities -> Physical Floor Location
+  Start Node: DEPT_ORTHOPEDICS | Relation Pattern: REFERS_TO_SUPPORT -> LOCATED_IN
+  Matched Paths: 1
+    [1] (2 hops) Orthopedics [DEPT_ORTHOPEDICS] --(REFERS_TO_SUPPORT)--> Physiotherapy & Rehabilitation Center [FAC_REHAB_CENTER] --(LOCATED_IN)--> Block D — Ground Floor (Rehabilitation Center) [LOC_BLOCK_D_G]
+
+  Dijkstra Weighted Wayfinding from Main Information Desk (LOC_MAIN_LOBBY):
+    -> To Emergency Medicine                    :  25.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block A — Ground Floor (Emergency & Pharmacy) [LOC_BLOCK_A_G]
+    -> To Cardiology                            :  50.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block B — Floor 1 (Internal Med, Ortho, Derm, Eye) [LOC_BLOCK_B_F1] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 2 (Cardiology, Pediatrics, ENT) [LOC_BLOCK_B_F2]
+    -> To Neurology                             :  65.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block B — Floor 1 (Internal Med, Ortho, Derm, Eye) [LOC_BLOCK_B_F1] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 2 (Cardiology, Pediatrics, ENT) [LOC_BLOCK_B_F2] --(CONNECTED_BY_ELEVATOR)--> Block B — Floor 3 (Neurology & Oncology) [LOC_BLOCK_B_F3]
+    -> To Obstetrics and Gynaecology            :  60.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block C — Ground Floor (Radiology, Lab, Blood Bank) [LOC_BLOCK_C_G] --(CONNECTED_BY_ELEVATOR)--> Block C — Floor 3 (OB-GYN & NICU Wing) [LOC_BLOCK_C_F3]
+    -> To Physiotherapy & Rehabilitation Center :  55.0m (~1 min) | Main Information Desk & Lobby [LOC_MAIN_LOBBY] --(ADJACENT_TO)--> Block D — Ground Floor (Rehabilitation Center) [LOC_BLOCK_D_G]

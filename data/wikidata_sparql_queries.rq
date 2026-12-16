@@ -1,0 +1,82 @@
+# ==============================================================================
+# Project: KRR-A02 — Hospital Service Knowledge Base
+# Source:  Wikidata Query Service (https://query.wikidata.org/)
+# Purpose: SPARQL queries used to extract structured healthcare entities
+#          (medical specialties/departments, hospital facilities, and clinical
+#          services/procedures) with authoritative Wikidata QIDs and URIs.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# QUERY 1: Medical Specialties / Hospital Departments (instance of Q930752)
+# ------------------------------------------------------------------------------
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+
+SELECT DISTINCT ?specialty ?specialtyLabel ?specialtyDescription ?parentSpecialty ?parentSpecialtyLabel WHERE {
+  VALUES ?specialty {
+    wd:Q10379    # Cardiology
+    wd:Q123028   # Pediatrics
+    wd:Q216728   # Orthopedics
+    wd:Q83042    # Neurology
+    wd:Q162555   # Oncology
+    wd:Q77604    # Radiology
+    wd:Q2861470  # Emergency Medicine
+    wd:Q171171   # Dermatology
+    wd:Q161437   # Ophthalmology
+    wd:Q189553   # Otorhinolaryngology (ENT)
+    wd:Q177719   # Internal Medicine
+    wd:Q1221899  # Obstetrics and Gynaecology
+  }
+  OPTIONAL { ?specialty wdt:P279 ?parentSpecialty . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY ?specialtyLabel
+
+# ------------------------------------------------------------------------------
+# QUERY 2: Healthcare Services & Diagnostic Procedures
+# ------------------------------------------------------------------------------
+# SELECT DISTINCT ?service ?serviceLabel ?serviceDescription ?subclassOf ?subclassOfLabel WHERE {
+#   VALUES ?service {
+#     wd:Q79785    # Electrocardiography (ECG)
+#     wd:Q216933   # Echocardiography
+#     wd:Q161238   # Magnetic Resonance Imaging (MRI)
+#     wd:Q32566    # Computed Tomography (CT Scan)
+#     wd:Q234904   # Medical Ultrasonography (Ultrasound)
+#     wd:Q34777    # X-ray Radiography
+#     wd:Q192995   # Vaccination / Immunization
+#     wd:Q186005   # Physiotherapy / Physical Therapy
+#     wd:Q179661   # Electroencephalography (EEG)
+#     wd:Q180762   # Chemotherapy
+#     wd:Q180507   # Radiotherapy
+#     wd:Q886837   # Blood Test / Hematology Lab
+#     wd:Q165328   # Endoscopy
+#     wd:Q40821    # Surgery
+#     wd:Q170933   # Ophthalmoscopy / Eye Examination
+#     wd:Q1054718  # Audiometry / Hearing Test
+#   }
+#   OPTIONAL { ?service wdt:P279 ?subclassOf . }
+#   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+# }
+# ORDER BY ?serviceLabel
+
+# ------------------------------------------------------------------------------
+# QUERY 3: Hospital Facilities & Care Units
+# ------------------------------------------------------------------------------
+# SELECT DISTINCT ?facility ?facilityLabel ?facilityDescription ?partOf ?partOfLabel WHERE {
+#   VALUES ?facility {
+#     wd:Q1295316  # Emergency Department
+#     wd:Q5094647  # Intensive Care Unit (ICU)
+#     wd:Q1060822  # Operating Theater
+#     wd:Q13107184 # Hospital Pharmacy
+#     wd:Q483242   # Medical Laboratory
+#     wd:Q3196867  # Outpatient Clinic
+#     wd:Q15211908 # Neonatal Intensive Care Unit (NICU)
+#     wd:Q2142903  # Rehabilitation Center
+#     wd:Q651208   # Blood Bank
+#   }
+#   OPTIONAL { ?facility wdt:P361 ?partOf . }
+#   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+# }
+# ORDER BY ?facilityLabel

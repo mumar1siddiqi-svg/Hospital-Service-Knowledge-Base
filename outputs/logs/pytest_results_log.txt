@@ -1,0 +1,38 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- G:\KRR Major Project\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: G:\KRR Major Project
+collecting ... collected 30 items
+
+tests/test_hospital_kb.py::test_tc01_kb_scope_and_completeness PASSED    [  3%]
+tests/test_hospital_kb.py::test_tc02_fact_base_unification PASSED        [  6%]
+tests/test_hospital_kb.py::test_tc03_frame_inheritance_defaults PASSED   [ 10%]
+tests/test_hospital_kb.py::test_tc04_frame_slot_overriding PASSED        [ 13%]
+tests/test_hospital_kb.py::test_tc05_frame_if_needed_demon PASSED        [ 16%]
+tests/test_hospital_kb.py::test_tc06_multihop_3hop_dept_to_slot PASSED   [ 20%]
+tests/test_hospital_kb.py::test_tc07_multihop_service_to_facility_location PASSED [ 23%]
+tests/test_hospital_kb.py::test_tc08_dijkstra_wayfinding PASSED          [ 26%]
+tests/test_hospital_kb.py::test_tc09_bfs_and_dfs_traversal PASSED        [ 30%]
+tests/test_hospital_kb.py::test_tc10_guardrail_declines_diagnosis PASSED [ 33%]
+tests/test_hospital_kb.py::test_tc11_emergency_immediate_redirect PASSED [ 36%]
+tests/test_hospital_kb.py::test_tc12_pediatric_vaccination_routing PASSED [ 40%]
+tests/test_hospital_kb.py::test_tc13_senior_and_wheelchair_routing PASSED [ 43%]
+tests/test_hospital_kb.py::test_tc14_referral_and_walkin_policy PASSED   [ 46%]
+tests/test_hospital_kb.py::test_tc15_after_hours_routing PASSED          [ 50%]
+tests/test_hospital_kb.py::test_tc16_booked_specialist_fallback PASSED   [ 53%]
+tests/test_hospital_kb.py::test_tc17_mri_prep_insurance_and_sequencing PASSED [ 56%]
+tests/test_hospital_kb.py::test_tc18_icu_visitor_blood_bank_and_language PASSED [ 60%]
+tests/test_hospital_kb.py::test_tc19_trained_ml_router_and_eval_report PASSED [ 63%]
+tests/test_hospital_kb.py::test_tc20_ml_typo_resilience PASSED           [ 66%]
+tests/test_hospital_kb.py::test_tc21_nlu_auto_extraction PASSED          [ 70%]
+tests/test_hospital_kb.py::test_tc22_word_boundary_no_false_ent PASSED   [ 73%]
+tests/test_hospital_kb.py::test_tc23_emergency_overrides_secondary_keywords PASSED [ 76%]
+tests/test_hospital_kb.py::test_tc24_live_booking_and_demon_sync PASSED  [ 80%]
+tests/test_hospital_kb.py::test_tc25_any_to_any_wayfinding PASSED        [ 83%]
+tests/test_hospital_kb.py::test_tc26_clean_wikidata_descriptions PASSED  [ 86%]
+tests/test_hospital_kb.py::test_tc27_sample_test_inputs_file_100_percent PASSED [ 90%]
+tests/test_hospital_kb.py::test_tc28_ground_floor_time_window_and_plain_english_table PASSED [ 93%]
+tests/test_hospital_kb.py::test_tc29_pure_language_filter_routing PASSED [ 96%]
+tests/test_hospital_kb.py::test_tc30_ui_dropdown_and_checkbox_overrides PASSED [100%]
+
+============================= 30 passed in 1.21s ==============================

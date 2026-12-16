@@ -1,0 +1,23 @@
+rule_id,name,category,priority,if_condition,then_action
+R01,Emergency Desk Immediate Redirect,Urgency_Desk_Triage,100,Visitor indicates urgent distress or emergency flag is True,"Route immediately to DEPT_EMERGENCY (24/7, Ground Floor Block A) and bypass appointment queue"
+R02,Non-Diagnostic Policy Guardrail,Safety_Guardrail,95,"Query contains diagnostic, treatment, or prescription intent",Decline clinical diagnosis and route administratively to relevant OPD department
+R03,Pediatric Age-Group Routing,Eligibility,85,Visitor age < 18 AND not emergency,Prioritize DEPT_PEDIATRICS and require parent/guardian registration
+R04,Senior Citizen Priority Routing,Accessibility,80,Visitor age >= 65,Assign Priority Counter P1 and activate step-free elevator routing
+R05,Wheelchair & Mobility Accessibility,Accessibility,79,Visitor requires wheelchair OR accessible route flag is active,Verify target frame wheelchair_accessible slot and provide ramp + elevator route
+R06,Referral-Required Department Gatekeeping,Eligibility,75,Target department frame has referral_required=True AND visitor has_referral=False,Advise visitor to bring referral or visit General Internal Medicine first
+R07,Walk-In vs Appointment Policy Check,Appointment_Policy,74,Visitor requests walk-in AND target department frame exists,Evaluate inherited/overridden accepts_walkin slot and guide token vs slot booking
+R08,After-Hours Service Routing,Routing,73,Visit hour < 08:00 OR >= 17:00,"Verify target open_24_7 slot; if closed, redirect to 24/7 units"
+R09,Procedure Administrative Preparation Advisory,Facility_Support,70,Target service frame specifies prep_instructions,Attach non-clinical check-in & facility preparation guidance
+R10,Service-Specialist-Slot Multi-Hop Matching,Routing,68,Target service or target department is identified,Traverse semantic network to resolve qualified specialists and open appointment slots
+R11,Insurance Pre-Authorization Routing,Eligibility,65,Visitor specifies an insurance_provider,Verify insurer against FactBase and direct to Insurance Counter I-2 or Billing Desk B-1
+R12,Maternity & OB-GYN Direct Wing Access,Routing,64,Target department is DEPT_OBGYN,"Route directly to Women's Health Wing (Block C, Floor 3) with co-located support links"
+R13,Post-Consultation Pharmacy Wayfinding,Facility_Support,60,Target department IS-A ClinicalDepartment,Attach 24/7 Hospital Pharmacy support facility and directions
+R14,Clinical-to-Central Lab Cross-Routing,Facility_Support,59,Target department has semantic edge REFERS_TO_SUPPORT -> FAC_CENTRAL_LAB,Include Central Medical Laboratory location in visitor itinerary
+R15,Multilingual & Interpreter Desk Support,Accessibility,58,Visitor specifies preferred_language other than English,Prioritize specialists speaking that language or attach Interpreter Desk support
+R16,Fully-Booked Specialist Fallback Routing,Appointment_Policy,57,Visitor requests a preferred_specialist with 0 available slots,Traverse BELONGS_TO_DEPT to recommend open peer specialists in the same department
+R17,Critical Care (ICU/NICU) Visitor Policy,Facility_Support,56,Target facility is FAC_ICU or FAC_NICU OR visitor is visiting an inpatient,Retrieve visiting_hours and max_visitors_per_bed from facility frame and require Visitor Pass
+R18,Blood Bank & Donor Desk Routing,Facility_Support,55,Visitor targets FAC_BLOOD_BANK or requests blood donation/requisition,Route directly to Block C Ground Floor Blood Bank with Photo ID notice
+R19,Rehabilitation & Physiotherapy Support Link,Facility_Support,54,Target department is Orthopedics or Neurology OR target service is Physiotherapy,"Attach FAC_REHAB_CENTER (Block D, Ground Floor) to visitor routing plan"
+R20,Early Check-In for Diagnostic & Limited Slots,Appointment_Policy,52,Any matched slot has status=LIMITED OR target service IS-A DiagnosticProcedure,Advise 20-minute early arrival at Block Reception
+R21,Pediatric Immunization Clinic Routing,Routing,51,Target service is SVC_VACCINATION,Direct to Immunization Clinic Room B-204 with vaccination card & hours notice
+R22,Multi-Service Visit Sequencing,Routing,50,Visitor requests a diagnostic service AND follow-up specialist consultation,Recommend completing diagnostic procedure prior to specialist review slot
